@@ -1,132 +1,113 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#211811">
-<title>The Will Wood Archive — Private Collection</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17120f"><title>The Forgotten Archive</title>
 <style>
-:root{--ink:#251b15;--paper:#e9ddc4;--paper2:#d8c6a5;--gold:#ad8950;--muted:#77634a;--line:#b9a27c;--dark:#17110d}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at top,#453323 0,#211811 52%,#120e0b 100%);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
-a{color:inherit}.wrap{max-width:1050px;margin:auto;padding:22px}.paper{background:var(--paper);border:1px solid var(--gold);box-shadow:0 18px 55px #0008;position:relative}
-.paper:before{content:"";position:absolute;inset:9px;border:1px solid #ad895055;pointer-events:none}
-header{padding:48px 28px 35px;text-align:center;background:linear-gradient(135deg,#eee3ce,#d9c7a5);overflow:hidden}
-.kicker{font:11px/1.5 "Courier New",monospace;letter-spacing:.23em;text-transform:uppercase;color:var(--muted)}
-h1{font-size:clamp(35px,7vw,68px);line-height:.95;margin:17px 0 12px;font-weight:normal;letter-spacing:.025em}
-.subtitle{font-style:italic;color:#66533c;font-size:17px}
-.rule{display:flex;align-items:center;gap:12px;justify-content:center;margin:23px auto 0;color:var(--gold);font-size:18px}.rule:before,.rule:after{content:"";height:1px;background:var(--line);width:65px}
-nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:13px;background:#33251b;color:#eadfc9;border-top:1px solid #98784b;border-bottom:1px solid #98784b;position:sticky;top:0;z-index:5}
-nav a{text-decoration:none;font:11px "Courier New",monospace;letter-spacing:.1em;text-transform:uppercase;padding:9px 11px;border:1px solid transparent}nav a:hover{border-color:#ad8950;color:#f5dcae}
-main{padding:30px clamp(18px,4vw,48px) 45px}
-section{scroll-margin-top:72px;margin:0 0 42px}
-.section-head{border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:18px;display:flex;align-items:baseline;gap:12px}
-.num{font:12px "Courier New",monospace;color:#987447}.section-head h2{font-size:27px;font-weight:normal;margin:0}.desc{color:#705c43;font-style:italic;margin:0 0 20px}
-.intro{font-size:17px;line-height:1.7;max-width:750px;margin:20px auto 0;text-align:center}
-.seal{display:inline-block;border:1px solid var(--gold);border-radius:50%;width:72px;height:72px;line-height:70px;color:#987447;font:11px "Courier New",monospace;letter-spacing:.1em;margin-top:25px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.card{background:#f0e6d2;border:1px solid #bba47b;padding:15px;min-height:170px;position:relative}
-.card .id{font:10px "Courier New",monospace;color:#987447;letter-spacing:.12em}
-.card h3{font-size:19px;font-weight:normal;margin:9px 0 7px}.card p{font-size:13px;line-height:1.5;color:#6e5a42;margin:0}
-.tag{display:inline-block;margin-top:12px;border:1px solid #c2ad87;padding:4px 7px;font:9px "Courier New",monospace;letter-spacing:.08em;text-transform:uppercase;color:#79613d}
-.album-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.album{background:#dfd0b2;border:1px solid #b39a6d;padding:15px;text-align:center;min-height:155px;display:flex;flex-direction:column;justify-content:center}
-.album .stamp{font:10px "Courier New",monospace;color:#967444;letter-spacing:.14em}.album h3{font-size:18px;font-weight:normal;margin:12px 0 5px}.album p{font-size:12px;color:#705c43;margin:0;font-style:italic}
-.exhibit{display:grid;grid-template-columns:1fr 1.2fr;gap:20px;align-items:center;background:#ded0b4;border:1px solid var(--line);padding:18px}
-.mouse-art{min-height:210px;display:grid;place-items:center;background:linear-gradient(145deg,#4b3525,#211811);color:#e8d8b7;text-align:center;padding:20px;border:5px solid #8b6a40;outline:1px solid #d2b987;outline-offset:-10px}
-.mouse-art .wheel{font-size:60px;display:block}.mouse-art small{font:10px "Courier New",monospace;letter-spacing:.18em}
-.exhibit h3{font-size:25px;font-weight:normal;margin:5px 0 10px}.exhibit p{line-height:1.65;color:#66523a}
-.letterbox{background:#d7c4a0;border:1px solid #a88b5a;padding:22px;text-align:center}
-.letter{display:none;text-align:left;max-width:650px;margin:20px auto 0;padding:25px;background:#f1e7d2;border:1px solid #b9a27c;line-height:1.8;white-space:pre-line}
-button{background:#34251a;color:#f1e4ca;border:1px solid #a98750;padding:12px 18px;font:11px "Courier New",monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
-button:hover{background:#533b27}
-.footer{text-align:center;padding:24px;background:#302219;color:#d9c7a5;font:10px/1.7 "Courier New",monospace;letter-spacing:.12em}
-.smallprint{font-size:11px;color:#786448;line-height:1.6}
-@media(max-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.album-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.exhibit{grid-template-columns:1fr}.wrap{padding:10px}header{padding:38px 18px 28px}nav a{padding:8px 7px;font-size:10px}}
-@media(max-width:390px){.grid{grid-template-columns:1fr}.card{min-height:0}}
-</style>
-</head>
+:root{--bg:#17120f;--panel:#211a15;--paper:#d9c7a3;--muted:#a99779;--gold:#b69a65;--line:#594633}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#34271c 0,#17120f 58%);color:#e6d9bd;font:16px/1.65 Georgia,serif;min-height:100vh}
+header{max-width:900px;margin:auto;padding:48px 22px 24px;text-align:center}.kicker,.stamp,.small{font:11px/1.5 'Courier New',monospace;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+h1{font-weight:normal;letter-spacing:.08em;font-size:clamp(2.1rem,8vw,4.5rem);line-height:1.05;margin:18px 0;color:#e5d6b7;text-shadow:0 3px 20px #000}
+.subtitle{font-style:italic;color:#b9a887}.rule{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:25px auto;max-width:520px}
+main{max-width:850px;margin:auto;padding:0 18px 70px}.panel{background:linear-gradient(145deg,rgba(54,41,29,.96),rgba(29,23,18,.98));border:1px solid var(--line);box-shadow:0 15px 45px #0007;padding:clamp(20px,5vw,38px);margin:18px 0;position:relative}.panel:before{content:"";position:absolute;inset:7px;border:1px solid #8d74512a;pointer-events:none}
+h2{font-size:1.55rem;font-weight:normal;color:#e2d1ae;margin:4px 0 14px}p{max-width:68ch}.muted{color:#aa9a7d}.document{background:#d6c39c;color:#30251a;padding:24px;margin:20px 0;box-shadow:0 8px 22px #0008;transform:rotate(-.2deg);font-family:'Courier New',monospace;white-space:pre-line}.document .stamp{color:#85483b;border:1px solid #85483b;display:inline-block;padding:3px 8px;transform:rotate(-4deg);margin-bottom:15px}
+input{width:100%;max-width:440px;background:#100d0b;border:1px solid #816c4d;color:#f0e4c9;padding:13px 14px;font:16px 'Courier New',monospace;outline:none}input:focus{border-color:#d0b47c;box-shadow:0 0 0 2px #b69a652b}
+button{background:#725a3b;color:#f2e7ce;border:1px solid #b59a6b;padding:11px 17px;font:12px 'Courier New',monospace;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;margin:8px 5px 4px 0}button:hover{background:#8b704a}button.secondary{background:transparent;border-color:#69543b;color:#c9b58e}
+.feedback{min-height:26px;color:#d2b67b;font:12px 'Courier New',monospace;margin-top:8px}.hidden{display:none!important}.filehead{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:16px}.progress{height:5px;background:#0e0b09;margin:12px 0 22px}.progress span{display:block;height:100%;width:0;background:var(--gold);transition:width .5s}
+ul{padding-left:22px}.giftgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.gift{border:1px solid var(--line);padding:14px;background:#17120f88}.gift b{display:block;color:#e2d1ae;font-weight:normal}.gift small{color:var(--muted);font:11px 'Courier New',monospace}
+footer{text-align:center;color:#82745d;font:10px 'Courier New',monospace;letter-spacing:.13em;padding:30px}.center{text-align:center}.seal{display:inline-block;border:1px solid #987b50;border-radius:50%;padding:13px 10px;color:#c6a979;font:10px 'Courier New',monospace;letter-spacing:.12em;transform:rotate(-9deg)}
+@media(max-width:520px){header{padding-top:35px}.panel{padding:21px 17px}.document{padding:17px;font-size:13px}}
+</style></head>
 <body>
-<div class="wrap"><div class="paper">
-<header id="top">
-<div class="kicker">A private collection · Birthday exhibition · Est. 2026</div>
-<h1>THE WILL WOOD<br>ARCHIVE</h1>
-<div class="subtitle">An assortment of curiosities, keepsakes &amp; musical artefacts</div>
-<div class="rule">✦ &nbsp; No. 001 &nbsp; ✦</div>
-<div class="intro">Welcome to a small exhibition assembled for one very special visitor. Every object has its own story; together, they make a collection worth keeping.</div>
-<div class="seal">PRIVATE<br>ARCHIVE</div>
-</header>
-<nav>
-<a href="#collection">The collection</a><a href="#albums">Album archive</a><a href="#ealu">Ealu exhibit</a><a href="#letter">A letter</a>
-</nav>
+<header><div class="seal">ARCHIVE<br>RECOVERY<br>DIVISION</div><div class="kicker" style="margin-top:22px">Archival recovery project · File series 001–005</div><h1>THE FORGOTTEN<br>ARCHIVE</h1><div class="subtitle">A collection without a known history.</div><div class="rule"></div><div class="small">Repository status: partially recovered</div></header>
 <main>
-<section id="collection">
-<div class="section-head"><span class="num">01 /</span><h2>The Collection</h2></div>
-<p class="desc">A catalogue of the birthday keepsakes.</p>
-<div class="grid">
-<article class="card"><div class="id">EXHIBIT 001</div><h3>Custom Blanket</h3><p>A soft, made-to-order keepsake for the collection.</p><span class="tag">Textile · Personal edition</span></article>
-<article class="card"><div class="id">EXHIBIT 002</div><h3>Custom Pillow</h3><p>A small companion piece, printed especially for this occasion.</p><span class="tag">Textile · Personal edition</span></article>
-<article class="card"><div class="id">EXHIBIT 003</div><h3>Custom Phone Case</h3><p>A pocket-sized piece of fan-made artwork.</p><span class="tag">Everyday artefact</span></article>
-<article class="card"><div class="id">EXHIBIT 004</div><h3>Mini CD</h3><p>A miniature music keepsake for the archive.</p><span class="tag">Music memorabilia</span></article>
-<article class="card"><div class="id">EXHIBIT 005</div><h3>Custom Dollar Bills</h3><p>Novelty collectible notes featuring a familiar face.</p><span class="tag">Novelty · Limited keepsake</span></article>
-<article class="card"><div class="id">EXHIBIT 006</div><h3>Keychain</h3><p>A little everyday reminder to take along.</p><span class="tag">Wearable collectible</span></article>
-<article class="card"><div class="id">EXHIBIT 007</div><h3>Mini Album NFC Keychain</h3><p>A miniature album-inspired keepsake with NFC functionality.</p><span class="tag">Music memorabilia</span></article>
-<article class="card"><div class="id">EXHIBIT 008</div><h3>Custom Handheld Fan</h3><p>A personalised fan-made accessory.</p><span class="tag">Personal edition</span></article>
-<article class="card"><div class="id">EXHIBIT 009</div><h3>Glowing Photo Keychain</h3><p>A custom photo keepsake with a light-up feature.</p><span class="tag">Illuminated artefact</span></article>
-<article class="card"><div class="id">EXHIBIT 010</div><h3>LED Display Case</h3><p>A warm-lit display home for the collection's mechanical curiosity.</p><span class="tag">Display apparatus</span></article>
-<article class="card"><div class="id">EXHIBIT 011</div><h3>Felt Colour Set</h3><p>A collection of colourful craft sheets for handmade finishing touches.</p><span class="tag">Workshop materials</span></article>
-</div>
-<p class="smallprint">Catalogue note: this page records the gifts discussed for the exhibition. Add, remove or rename entries in this file whenever the collection changes.</p>
-</section>
-<section id="albums">
-<div class="section-head"><span class="num">02 /</span><h2>The Album Archive</h2></div>
-<p class="desc">Four album-era entries, filed as a listening collection.</p>
-<div class="album-grid">
-<div class="album"><div class="stamp">RECORD 001</div><h3>Everything Is a Lot</h3><p>Album archive</p></div>
-<div class="album"><div class="stamp">RECORD 002</div><h3>SELF-iSH</h3><p>Album archive</p></div>
-<div class="album"><div class="stamp">RECORD 003</div><h3>The Normal Album</h3><p>Album archive</p></div>
-<div class="album"><div class="stamp">RECORD 004</div><h3>“In case I make it,”</h3><p>Album archive</p></div>
-</div>
-<p class="smallprint">Album names are listed as catalogue entries. Add your own legally obtained artwork or personal photos if you'd like images here.</p>
-</section>
-<section id="ealu">
-<div class="section-head"><span class="num">03 /</span><h2>The Ealu Exhibit</h2></div>
-<p class="desc">A mechanical curiosity, handcrafted for this collection.</p>
-<div class="exhibit">
-<div class="mouse-art"><div><span class="wheel">⚙</span><small>SPECIMEN No. 001<br>WOODEN MECHANICAL COMPANION</small></div></div>
-<div><div class="num">SPECIAL EXHIBIT · EALU</div><h3>A Little Mechanical Wonder</h3><p>A small wooden Ealu mouse, made especially for this birthday collection. Crafted from real wood and finished with a glaze, its wheel and gear are designed to move by hand.</p><p><b>Material:</b> Natural wood<br><b>Finish:</b> Glazed<br><b>Mechanism:</b> Manual movement<br><b>Classification:</b> Mechanical curiosity</p><span class="tag">One-of-one birthday keepsake</span></div>
-</div>
-</section>
-<section id="letter">
-<div class="section-head"><span class="num">04 /</span><h2>A Personal Letter</h2></div>
-<p class="desc">A note reserved for the guest of honour.</p>
-<div class="letterbox">
-<div class="kicker">Correspondence · To the birthday guest</div>
-<h3 style="font-weight:normal;font-size:23px">A sealed note awaits</h3>
-<p style="font-style:italic;color:#705c43">Some things in this collection can't be catalogued.</p>
-<button id="openLetter" type="button">Open the letter</button>
-<div class="letter" id="letterText">Dear you,
+<section class="panel" id="welcome"><div class="filehead"><span class="stamp">Notice 001</span><span class="small">Date of abandonment: unrecorded</span></div><h2>To the person who found this place</h2><p>This archive was once maintained by an unknown collector. Its records were scattered, its catalogue left unfinished, and the identity at the centre of the collection was never properly recorded.</p><p>Someone has begun restoring the files. The recovery process requires an investigator who can read what remains.</p><p class="muted">Five records have been located. Their contents must be restored in sequence.</p><button onclick="startArchive()">Begin recovery</button></section>
 
-Happy birthday! I put this little collection together because I wanted to give you things that remind you of something you love.
+<section class="panel hidden" id="case1"><div class="filehead"><span class="stamp">File 001-A</span><span class="small">Damaged index</span></div><h2>The damaged index</h2><div class="document"><span class="stamp">TRANSCRIPTION / PARTIAL</span>
+XHET NDEI
 
-I hope every item makes you smile, and that the Ealu exhibit becomes a favourite.
+The letters have been displaced.
+The spaces may not be reliable.
 
-Thank you for being you. Have the best birthday.
+RESTORATION METHOD: UNKNOWN</div><p>A pencilled note reads: <i>“The pieces are intact. Their order is not.”</i></p><label class="small" for="a1">Restored index entry</label><br><input id="a1" autocomplete="off" placeholder="Enter the rearranged words"><div><button onclick="check(1)">Submit transcription</button><button class="secondary" onclick="hint(1)">Request hint</button></div><div class="feedback" id="f1"></div></section>
 
-With love,
-Your sibling</div>
-</div>
-<p class="smallprint">You can personalise the letter by editing the text inside the element with id="letterText" in index.html.</p>
-</section>
-</main>
-<div class="footer">THE WILL WOOD ARCHIVE · PRIVATE COLLECTION<br>CURATED WITH CARE · BIRTHDAY EDITION · 2026</div>
-</div></div>
+<section class="panel hidden" id="case2"><div class="filehead"><span class="stamp">File 002-B</span><span class="small">Archivist's notes</span></div><h2>The archivist's notes</h2><div class="document"><span class="stamp">PERSONAL NOTES / AUTHOR UNKNOWN</span>
+NEVSE
+
+A loose strip was found beneath the first note.
+It appears to be a single word whose letters
+were placed in the wrong order.
+
+“Count what remains, but do not count twice.”</div><p>The recovered index points to a location. Restore the word on this strip to determine which drawer should be inspected.</p><label class="small" for="a2">Restored drawer label</label><br><input id="a2" autocomplete="off" placeholder="Rearrange the letters"><div><button onclick="check(2)">Submit finding</button><button class="secondary" onclick="hint(2)">Request hint</button></div><div class="feedback" id="f2"></div></section>
+
+<section class="panel hidden" id="case3"><div class="filehead"><span class="stamp">File 003-C</span><span class="small">Inventory discrepancy</span></div><h2>The inventory discrepancy</h2><p>Four inventory cards were recovered from the indicated drawer. Their catalogue numbers were copied in the wrong order.</p><div class="document"><span class="stamp">RECOVERED INVENTORY CARDS</span>
+CARD A — Torn photograph ........ 1
+CARD B — Old ledger ............. 7
+CARD C — Brass key .............. 4
+CARD D — Music recording ........ 2
+
+The photograph is older than the ledger.
+The ledger is older than the brass key.
+The brass key is older than the recording.
+
+Scrambled transcription: 2 — 4 — 1 — 7</div><label class="small" for="a3">Correct chronological sequence</label><br><input id="a3" inputmode="numeric" autocomplete="off" placeholder="Four digits"><div><button onclick="check(3)">Submit sequence</button><button class="secondary" onclick="hint(3)">Request hint</button></div><div class="feedback" id="f3"></div></section>
+
+<section class="panel hidden" id="case4"><div class="filehead"><span class="stamp">File 004-D</span><span class="small">Subject identification</span></div><h2>The unidentified individual</h2><div class="document"><span class="stamp">FRAGMENTED SUBJECT RECORD</span>
+RHE OCLTLECO
+
+The collection repeatedly refers to one person.
+The words above were cut apart and reassembled
+incorrectly during the archive's evacuation.
+
+A note remains:
+“Do not mistake the keeper for the kept.”</div><p>Restore the description used for the person who assembled this collection.</p><label class="small" for="a4">Restored description</label><br><input id="a4" autocomplete="off" placeholder="Rearrange the letters"><div><button onclick="check(4)">Submit identification</button><button class="secondary" onclick="hint(4)">Request hint</button></div><div class="feedback" id="f4"></div></section>
+
+<section class="panel hidden" id="case5"><div class="filehead"><span class="stamp">File 005-E</span><span class="small">Final record</span></div><h2>The final record</h2><div class="document"><span class="stamp">LAST FRAGMENT / DAMAGED</span>
+HET SATL EGPA
+
+The final instruction was separated from its
+document. Restore the phrase to locate the
+last page of this archive.
+
+No further records follow it.</div><label class="small" for="a5">Restored phrase</label><br><input id="a5" autocomplete="off" placeholder="Rearrange the words"><div><button onclick="check(5)">Submit final restoration</button><button class="secondary" onclick="hint(5)">Request hint</button></div><div class="feedback" id="f5"></div></section>
+
+<section class="panel hidden center" id="reveal"><div class="seal">RECORD<br>RESTORED</div><div class="kicker" style="margin-top:20px">Final document · File 005-E</div><h2 style="font-size:clamp(2rem,7vw,3.2rem);margin-top:18px">A COLLECTION<br>FOR SOMEONE SPECIAL.</h2><div class="rule"></div><p style="margin:20px auto">Some collections are preserved because they are rare. Others are preserved because they hold memories.</p><p style="margin:20px auto">This collection was assembled for someone who deserves both.</p><h2 style="font-size:2.5rem;color:#d8bd82">Happy Birthday.</h2><p>The collection is yours.</p><button onclick="document.getElementById('exhibition').classList.remove('hidden');document.getElementById('exhibition').scrollIntoView({behavior:'smooth'})">View the exhibition</button></section>
+
+<section class="panel hidden" id="exhibition"><div class="filehead"><span class="stamp">Exhibition catalogue</span><span class="small">Collection restored</span></div><h2>The collection</h2><p class="muted">Objects recovered and catalogued for the archive's central subject.</p><div class="giftgrid">
+<div class="gift"><small>OBJECT 001</small><b>Custom music-themed blanket</b><small>Textile / personal edition</small></div>
+<div class="gift"><small>OBJECT 002</small><b>Custom pillow</b><small>Printed textile / personal edition</small></div>
+<div class="gift"><small>OBJECT 003</small><b>Custom phone case</b><small>Protective accessory</small></div>
+<div class="gift"><small>OBJECT 004</small><b>Mini CD</b><small>Music-format keepsake</small></div>
+<div class="gift"><small>OBJECT 005</small><b>Custom novelty dollar bills</b><small>Double-sided printed curiosities</small></div>
+<div class="gift"><small>OBJECT 006</small><b>Keychain</b><small>Personal accessory</small></div>
+<div class="gift"><small>OBJECT 007</small><b>Mini album NFC keychain</b><small>Interactive music keepsake</small></div>
+<div class="gift"><small>OBJECT 008</small><b>Custom handheld fan</b><small>Portable accessory</small></div>
+<div class="gift"><small>OBJECT 009</small><b>Glowing photo keychain</b><small>Illuminated keepsake</small></div>
+<div class="gift"><small>OBJECT 010</small><b>LED display case</b><small>Wood frame / acrylic cover / warm light</small></div>
+<div class="gift"><small>OBJECT 011</small><b>Felt colour collection</b><small>Forty-colour material set</small></div>
+<div class="gift"><small>OBJECT 012</small><b>Ealu wooden mouse</b><small>Handcrafted real wood / glazed finish / manual wheel and gear</small></div>
+</div><div class="rule"></div><h2>Recovered album records</h2><ul><li>Everything Is a Lot</li><li>SELF-iSH</li><li>The Normal Album</li><li>“In case I make it,”</li></ul><h2>Exhibit 012-A — Ealu</h2><p>A small handcrafted wooden mechanical curiosity. Made from real wood, finished with glaze, and fitted with a manually rotating wheel and gear. A one-of-one keepsake for this collection.</p><div class="document">CLASSIFICATION: MECHANICAL CURIOSITY
+MATERIAL: NATURAL WOOD
+FINISH: GLAZED
+OPERATION: MANUAL
+COLLECTION: PERSONAL BIRTHDAY COLLECTION
+STATUS: ONE OF ONE</div><h2>A letter from the archivist</h2><p>Happy birthday. I wanted to make you something a little different this year, so I gathered a collection of things inspired by something you love. I hope every little part of this archive makes you smile, and that Ealu finds a special place in your collection. This was all made for you.</p><p class="small muted">END OF ARCHIVAL RECORD.</p></section>
+</main><footer>THE FORGOTTEN ARCHIVE · RECOVERY COPY · ALL RECORDS SUBJECT TO RESTORATION</footer>
 <script>
-document.getElementById('openLetter').addEventListener('click',function(){
- const letter=document.getElementById('letterText');
- const open=letter.style.display==='block';
- letter.style.display=open?'none':'block';
- this.textContent=open?'Open the letter':'Close the letter';
-});
-</script>
-</body>
-</html>
+const answers={1:"the index",2:"seven",3:"1742",4:"the collector",5:"the last page"};
+const hints={
+1:["Treat the letters as one pool; the spaces may be misleading.","There are two words: a three-letter article followed by a five-letter record term."],
+2:["This is a number written as a word.","It names the drawer identified by the earlier index."],
+3:["Follow the age clues, not the order printed on the cards.","Photograph first, then ledger, key, and recording."],
+4:["The note distinguishes the person who keeps the collection from the objects kept.","The phrase begins with a three-letter article; the second word describes someone who gathers things."],
+5:["The phrase tells you where the final record is located.","It consists of three words and refers to the concluding page of a document."]
+};
+let hintCounts={};
+let unlocked=Number(localStorage.getItem("forgottenArchiveUnlocked")||0);
+function showUnlocked(){for(let i=1;i<=unlocked;i++)document.getElementById("case"+i).classList.remove("hidden");if(unlocked>=5)document.getElementById("reveal").classList.remove("hidden");document.getElementById("welcome").classList.toggle("hidden",unlocked>0)}
+function startArchive(){if(unlocked===0)unlocked=1;localStorage.setItem("forgottenArchiveUnlocked",unlocked);showUnlocked();document.getElementById("case1").scrollIntoView({behavior:"smooth"})}
+function norm(s){return s.toLowerCase().trim().replace(/[’']/g,"").replace(/\s+/g," ")}
+function check(n){const el=document.getElementById("a"+n),feedback=document.getElementById("f"+n);if(norm(el.value)===answers[n]){feedback.textContent="RECORD RESTORED. NEXT FILE UNSEALED.";if(n===5){document.getElementById("case5").classList.add("hidden");document.getElementById("reveal").classList.remove("hidden");localStorage.setItem("forgottenArchiveUnlocked",5);document.getElementById("reveal").scrollIntoView({behavior:"smooth"});return}unlocked=Math.max(unlocked,n+1);localStorage.setItem("forgottenArchiveUnlocked",unlocked);document.getElementById("case"+(n+1)).classList.remove("hidden");document.getElementById("case"+(n+1)).scrollIntoView({behavior:"smooth"})}else feedback.textContent="NO MATCH. THE RECORD REMAINS INACCESSIBLE."}
+function hint(n){hintCounts[n]=(hintCounts[n]||0)+1;const arr=hints[n];document.getElementById("f"+n).textContent="HINT "+Math.min(hintCounts[n],2)+": "+arr[Math.min(hintCounts[n]-1,1)]}
+showUnlocked();
+</script></body></html>
