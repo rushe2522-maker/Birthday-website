@@ -1,113 +1,155 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#17120f"><title>The Forgotten Archive</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Forgotten Archive</title>
+<meta name="claude:search" content="A five-part puzzle game styled as a recovered archive: decode a cipher, order evidence, read an acrostic, translate Morse and answer a riddle. Solving everything unlocks a personal birthday gift exhibition and letter. Looks like a dark paper-and-brass escape-room dossier.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#17120f;--panel:#211a15;--paper:#d9c7a3;--muted:#a99779;--gold:#b69a65;--line:#594633}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#34271c 0,#17120f 58%);color:#e6d9bd;font:16px/1.65 Georgia,serif;min-height:100vh}
-header{max-width:900px;margin:auto;padding:48px 22px 24px;text-align:center}.kicker,.stamp,.small{font:11px/1.5 'Courier New',monospace;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
-h1{font-weight:normal;letter-spacing:.08em;font-size:clamp(2.1rem,8vw,4.5rem);line-height:1.05;margin:18px 0;color:#e5d6b7;text-shadow:0 3px 20px #000}
-.subtitle{font-style:italic;color:#b9a887}.rule{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:25px auto;max-width:520px}
-main{max-width:850px;margin:auto;padding:0 18px 70px}.panel{background:linear-gradient(145deg,rgba(54,41,29,.96),rgba(29,23,18,.98));border:1px solid var(--line);box-shadow:0 15px 45px #0007;padding:clamp(20px,5vw,38px);margin:18px 0;position:relative}.panel:before{content:"";position:absolute;inset:7px;border:1px solid #8d74512a;pointer-events:none}
-h2{font-size:1.55rem;font-weight:normal;color:#e2d1ae;margin:4px 0 14px}p{max-width:68ch}.muted{color:#aa9a7d}.document{background:#d6c39c;color:#30251a;padding:24px;margin:20px 0;box-shadow:0 8px 22px #0008;transform:rotate(-.2deg);font-family:'Courier New',monospace;white-space:pre-line}.document .stamp{color:#85483b;border:1px solid #85483b;display:inline-block;padding:3px 8px;transform:rotate(-4deg);margin-bottom:15px}
-input{width:100%;max-width:440px;background:#100d0b;border:1px solid #816c4d;color:#f0e4c9;padding:13px 14px;font:16px 'Courier New',monospace;outline:none}input:focus{border-color:#d0b47c;box-shadow:0 0 0 2px #b69a652b}
-button{background:#725a3b;color:#f2e7ce;border:1px solid #b59a6b;padding:11px 17px;font:12px 'Courier New',monospace;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;margin:8px 5px 4px 0}button:hover{background:#8b704a}button.secondary{background:transparent;border-color:#69543b;color:#c9b58e}
-.feedback{min-height:26px;color:#d2b67b;font:12px 'Courier New',monospace;margin-top:8px}.hidden{display:none!important}.filehead{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:16px}.progress{height:5px;background:#0e0b09;margin:12px 0 22px}.progress span{display:block;height:100%;width:0;background:var(--gold);transition:width .5s}
-ul{padding-left:22px}.giftgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.gift{border:1px solid var(--line);padding:14px;background:#17120f88}.gift b{display:block;color:#e2d1ae;font-weight:normal}.gift small{color:var(--muted);font:11px 'Courier New',monospace}
-footer{text-align:center;color:#82745d;font:10px 'Courier New',monospace;letter-spacing:.13em;padding:30px}.center{text-align:center}.seal{display:inline-block;border:1px solid #987b50;border-radius:50%;padding:13px 10px;color:#c6a979;font:10px 'Courier New',monospace;letter-spacing:.12em;transform:rotate(-9deg)}
-@media(max-width:520px){header{padding-top:35px}.panel{padding:21px 17px}.document{padding:17px;font-size:13px}}
-</style></head>
+:root{--bg:#efe5cf;--desk:#e4d6b8;--card:#f7efdc;--ink:#2a1f15;--muted:#6f5e47;--brass:#8a6a2e;--line:#c8b78f;--paper:#fffaf0;--stamp:#9a3524;--shadow:#3b2a1633;
+--serif:'Fraunces',Georgia,'Times New Roman',serif;--type:'Special Elite','Courier New',monospace;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#14100d;--desk:#1c1612;--card:#251c15;--ink:#eadfc6;--muted:#a8977a;--brass:#c9a867;--line:#4d3d2b;--paper:#dccaa2;--stamp:#c4533f;--shadow:#000a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#14100d;--desk:#1c1612;--card:#251c15;--ink:#eadfc6;--muted:#a8977a;--brass:#c9a867;--line:#4d3d2b;--paper:#dccaa2;--stamp:#c4533f;--shadow:#000a}
+*{box-sizing:border-box}html{height:100%;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:17px/1.7 var(--serif)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px}
+.bar div{max-width:760px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted)}
+.slots{display:flex;gap:7px}.slot{width:26px;height:26px;border:1.5px solid var(--line);border-radius:50%;display:grid;place-items:center;font:12px var(--type);color:var(--muted);transition:.4s}
+.slot.on{border-color:var(--stamp);color:var(--stamp);background:color-mix(in srgb,var(--stamp) 12%,transparent);transform:rotate(-8deg)}
+main{max-width:760px;margin:auto;padding:0 18px 60px}
+.hero{padding:70px 0 40px}.hero h1{font-weight:600;font-size:clamp(2.6rem,11vw,5.6rem);line-height:.95;letter-spacing:-.02em;margin:0 0 22px;font-variation-settings:"opsz" 144}
+.hero h1 em{font-weight:400;color:var(--brass)}
+.hero p{max-width:46ch;color:var(--muted);margin:0 0 12px}
+.btn{font:16px var(--serif);font-weight:600;background:var(--ink);color:var(--bg);border:0;padding:13px 22px;cursor:pointer;border-radius:2px;margin:8px 8px 0 0;min-height:44px}
+.btn:hover{background:var(--brass)}.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line);font-weight:400}.btn.ghost:hover{border-color:var(--brass);color:var(--brass)}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.file{margin:34px 0;padding:0;scroll-margin-top:80px}
+.file h2{font-size:clamp(1.5rem,5vw,2rem);font-weight:600;margin:0 0 4px}.file .meta{color:var(--muted);font-size:14px;margin:0 0 16px}
+.slip{background:var(--paper);color:#2d2217;padding:26px 24px;font:15px/1.8 var(--type);box-shadow:0 10px 26px var(--shadow);position:relative;white-space:pre-line;transform:rotate(-.4deg);overflow-x:auto;border-left:5px solid #00000014}
+.slip.big{font-size:clamp(1.5rem,7vw,2.3rem);letter-spacing:.14em;text-align:center;padding:30px 12px}
+.slip .note{display:block;margin-top:14px;font-style:italic;color:#5b4730}
+.ask{margin:22px 0 6px;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input{flex:1 1 220px;max-width:360px;min-height:46px;background:transparent;border:0;border-bottom:2px solid var(--brass);color:var(--ink);font:20px var(--type);padding:6px 2px;border-radius:0}
+input:focus{outline:none;border-color:var(--stamp)}
+.fb{min-height:28px;margin-top:10px;font-size:15px;color:var(--muted)}
+.fb.bad{color:var(--stamp)}.shake{animation:shake .35s}@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.file.done .slip{opacity:.62;filter:saturate(.6)}.file.done .row,.file.done .fb{display:none}
+.restored{display:none;font:600 15px var(--type);color:var(--stamp);border:2px solid var(--stamp);padding:4px 12px;margin-top:14px;transform:rotate(-3deg);letter-spacing:.06em}
+.file.done .restored{display:inline-block;animation:press .45s cubic-bezier(.2,1.6,.4,1)}@keyframes press{from{transform:scale(2.2) rotate(-12deg);opacity:0}}
+.hidden{display:none!important}
+.reveal{text-align:center;padding:70px 0 30px}.reveal h2{font-size:clamp(2.2rem,9vw,4rem);line-height:1.02;font-weight:600;margin:0 0 24px;letter-spacing:-.01em}
+.reveal p{margin:0 auto 14px;max-width:38ch;color:var(--muted)}.reveal .hb{font-size:clamp(2.6rem,12vw,5.4rem);font-style:italic;font-weight:400;color:var(--stamp);margin:30px 0 4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:22px 0}
+.gift{background:var(--card);border:1px solid var(--line);padding:14px 16px}.gift b{display:block;font-weight:600;line-height:1.3}.gift small{color:var(--muted);font-size:13px}
+.gift.star{grid-column:1/-1;border:2px solid var(--brass);padding:20px}.gift.star b{font-size:1.3rem}
+.show.gift{animation:in .5s both}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+h3{font-size:1.25rem;margin:34px 0 8px}ul.al{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}ul.al li{border:1px solid var(--line);padding:6px 14px;border-radius:99px;font-style:italic}
+.letter{background:var(--paper);color:#2d2217;padding:30px 26px;box-shadow:0 10px 26px var(--shadow);margin-top:18px;transform:rotate(.3deg)}.letter p{margin:0 0 12px}.letter .sig{font-style:italic;margin:0}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 40px}footer button{background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
 <body>
-<header><div class="seal">ARCHIVE<br>RECOVERY<br>DIVISION</div><div class="kicker" style="margin-top:22px">Archival recovery project · File series 001–005</div><h1>THE FORGOTTEN<br>ARCHIVE</h1><div class="subtitle">A collection without a known history.</div><div class="rule"></div><div class="small">Repository status: partially recovered</div></header>
+<div class="bar"><div><span>The Forgotten Archive</span><span class="slots" id="slots" aria-label="Progress"></span></div></div>
 <main>
-<section class="panel" id="welcome"><div class="filehead"><span class="stamp">Notice 001</span><span class="small">Date of abandonment: unrecorded</span></div><h2>To the person who found this place</h2><p>This archive was once maintained by an unknown collector. Its records were scattered, its catalogue left unfinished, and the identity at the centre of the collection was never properly recorded.</p><p>Someone has begun restoring the files. The recovery process requires an investigator who can read what remains.</p><p class="muted">Five records have been located. Their contents must be restored in sequence.</p><button onclick="startArchive()">Begin recovery</button></section>
-
-<section class="panel hidden" id="case1"><div class="filehead"><span class="stamp">File 001-A</span><span class="small">Damaged index</span></div><h2>The damaged index</h2><div class="document"><span class="stamp">TRANSCRIPTION / PARTIAL</span>
-XHET NDEI
-
-The letters have been displaced.
-The spaces may not be reliable.
-
-RESTORATION METHOD: UNKNOWN</div><p>A pencilled note reads: <i>“The pieces are intact. Their order is not.”</i></p><label class="small" for="a1">Restored index entry</label><br><input id="a1" autocomplete="off" placeholder="Enter the rearranged words"><div><button onclick="check(1)">Submit transcription</button><button class="secondary" onclick="hint(1)">Request hint</button></div><div class="feedback" id="f1"></div></section>
-
-<section class="panel hidden" id="case2"><div class="filehead"><span class="stamp">File 002-B</span><span class="small">Archivist's notes</span></div><h2>The archivist's notes</h2><div class="document"><span class="stamp">PERSONAL NOTES / AUTHOR UNKNOWN</span>
-NEVSE
-
-A loose strip was found beneath the first note.
-It appears to be a single word whose letters
-were placed in the wrong order.
-
-“Count what remains, but do not count twice.”</div><p>The recovered index points to a location. Restore the word on this strip to determine which drawer should be inspected.</p><label class="small" for="a2">Restored drawer label</label><br><input id="a2" autocomplete="off" placeholder="Rearrange the letters"><div><button onclick="check(2)">Submit finding</button><button class="secondary" onclick="hint(2)">Request hint</button></div><div class="feedback" id="f2"></div></section>
-
-<section class="panel hidden" id="case3"><div class="filehead"><span class="stamp">File 003-C</span><span class="small">Inventory discrepancy</span></div><h2>The inventory discrepancy</h2><p>Four inventory cards were recovered from the indicated drawer. Their catalogue numbers were copied in the wrong order.</p><div class="document"><span class="stamp">RECOVERED INVENTORY CARDS</span>
-CARD A — Torn photograph ........ 1
-CARD B — Old ledger ............. 7
-CARD C — Brass key .............. 4
-CARD D — Music recording ........ 2
-
-The photograph is older than the ledger.
-The ledger is older than the brass key.
-The brass key is older than the recording.
-
-Scrambled transcription: 2 — 4 — 1 — 7</div><label class="small" for="a3">Correct chronological sequence</label><br><input id="a3" inputmode="numeric" autocomplete="off" placeholder="Four digits"><div><button onclick="check(3)">Submit sequence</button><button class="secondary" onclick="hint(3)">Request hint</button></div><div class="feedback" id="f3"></div></section>
-
-<section class="panel hidden" id="case4"><div class="filehead"><span class="stamp">File 004-D</span><span class="small">Subject identification</span></div><h2>The unidentified individual</h2><div class="document"><span class="stamp">FRAGMENTED SUBJECT RECORD</span>
-RHE OCLTLECO
-
-The collection repeatedly refers to one person.
-The words above were cut apart and reassembled
-incorrectly during the archive's evacuation.
-
-A note remains:
-“Do not mistake the keeper for the kept.”</div><p>Restore the description used for the person who assembled this collection.</p><label class="small" for="a4">Restored description</label><br><input id="a4" autocomplete="off" placeholder="Rearrange the letters"><div><button onclick="check(4)">Submit identification</button><button class="secondary" onclick="hint(4)">Request hint</button></div><div class="feedback" id="f4"></div></section>
-
-<section class="panel hidden" id="case5"><div class="filehead"><span class="stamp">File 005-E</span><span class="small">Final record</span></div><h2>The final record</h2><div class="document"><span class="stamp">LAST FRAGMENT / DAMAGED</span>
-HET SATL EGPA
-
-The final instruction was separated from its
-document. Restore the phrase to locate the
-last page of this archive.
-
-No further records follow it.</div><label class="small" for="a5">Restored phrase</label><br><input id="a5" autocomplete="off" placeholder="Rearrange the words"><div><button onclick="check(5)">Submit final restoration</button><button class="secondary" onclick="hint(5)">Request hint</button></div><div class="feedback" id="f5"></div></section>
-
-<section class="panel hidden center" id="reveal"><div class="seal">RECORD<br>RESTORED</div><div class="kicker" style="margin-top:20px">Final document · File 005-E</div><h2 style="font-size:clamp(2rem,7vw,3.2rem);margin-top:18px">A COLLECTION<br>FOR SOMEONE SPECIAL.</h2><div class="rule"></div><p style="margin:20px auto">Some collections are preserved because they are rare. Others are preserved because they hold memories.</p><p style="margin:20px auto">This collection was assembled for someone who deserves both.</p><h2 style="font-size:2.5rem;color:#d8bd82">Happy Birthday.</h2><p>The collection is yours.</p><button onclick="document.getElementById('exhibition').classList.remove('hidden');document.getElementById('exhibition').scrollIntoView({behavior:'smooth'})">View the exhibition</button></section>
-
-<section class="panel hidden" id="exhibition"><div class="filehead"><span class="stamp">Exhibition catalogue</span><span class="small">Collection restored</span></div><h2>The collection</h2><p class="muted">Objects recovered and catalogued for the archive's central subject.</p><div class="giftgrid">
-<div class="gift"><small>OBJECT 001</small><b>Custom music-themed blanket</b><small>Textile / personal edition</small></div>
-<div class="gift"><small>OBJECT 002</small><b>Custom pillow</b><small>Printed textile / personal edition</small></div>
-<div class="gift"><small>OBJECT 003</small><b>Custom phone case</b><small>Protective accessory</small></div>
-<div class="gift"><small>OBJECT 004</small><b>Mini CD</b><small>Music-format keepsake</small></div>
-<div class="gift"><small>OBJECT 005</small><b>Custom novelty dollar bills</b><small>Double-sided printed curiosities</small></div>
-<div class="gift"><small>OBJECT 006</small><b>Keychain</b><small>Personal accessory</small></div>
-<div class="gift"><small>OBJECT 007</small><b>Mini album NFC keychain</b><small>Interactive music keepsake</small></div>
-<div class="gift"><small>OBJECT 008</small><b>Custom handheld fan</b><small>Portable accessory</small></div>
-<div class="gift"><small>OBJECT 009</small><b>Glowing photo keychain</b><small>Illuminated keepsake</small></div>
-<div class="gift"><small>OBJECT 010</small><b>LED display case</b><small>Wood frame / acrylic cover / warm light</small></div>
-<div class="gift"><small>OBJECT 011</small><b>Felt colour collection</b><small>Forty-colour material set</small></div>
-<div class="gift"><small>OBJECT 012</small><b>Ealu wooden mouse</b><small>Handcrafted real wood / glazed finish / manual wheel and gear</small></div>
-</div><div class="rule"></div><h2>Recovered album records</h2><ul><li>Everything Is a Lot</li><li>SELF-iSH</li><li>The Normal Album</li><li>“In case I make it,”</li></ul><h2>Exhibit 012-A — Ealu</h2><p>A small handcrafted wooden mechanical curiosity. Made from real wood, finished with glaze, and fitted with a manually rotating wheel and gear. A one-of-one keepsake for this collection.</p><div class="document">CLASSIFICATION: MECHANICAL CURIOSITY
-MATERIAL: NATURAL WOOD
-FINISH: GLAZED
-OPERATION: MANUAL
-COLLECTION: PERSONAL BIRTHDAY COLLECTION
-STATUS: ONE OF ONE</div><h2>A letter from the archivist</h2><p>Happy birthday. I wanted to make you something a little different this year, so I gathered a collection of things inspired by something you love. I hope every little part of this archive makes you smile, and that Ealu finds a special place in your collection. This was all made for you.</p><p class="small muted">END OF ARCHIVAL RECORD.</p></section>
-</main><footer>THE FORGOTTEN ARCHIVE · RECOVERY COPY · ALL RECORDS SUBJECT TO RESTORATION</footer>
+<section class="hero" id="hero">
+<h1>The Forgotten<br><em>Archive</em></h1>
+<p>Someone spent a long time putting this collection together. Then the catalogue went missing, and the records were sealed.</p>
+<p>Five files are still readable. Solve each one to open the next. Hints are there if you need them.</p>
+<button class="btn" id="start">Open the first file</button>
+</section>
+<div id="files"></div>
+<section class="reveal hidden" id="reveal">
+<h2>A collection<br>for someone special.</h2>
+<p>Some collections are kept because they are rare. Others are kept because they hold memories.</p>
+<p>This one was put together for someone who deserves both.</p>
+<div class="hb">Happy birthday.</div>
+<p>The collection is yours.</p>
+<button class="btn" id="open">View the exhibition</button>
+</section>
+<section class="hidden" id="expo">
+<h3>The collection</h3>
+<div class="grid" id="grid"></div>
+<h3>Recovered albums</h3>
+<ul class="al"><li>Everything Is a Lot</li><li>SELF-iSH</li><li>The Normal Album</li><li>“In case I make it,”</li></ul>
+<h3>Exhibit 012: Ealu</h3>
+<p>A small handcrafted wooden mouse. Real wood, a glazed finish, and a wheel and gear that turn by hand. One of one, made for this collection.</p>
+<div class="letter">
+<p>Happy birthday.</p>
+<p>I wanted to make you something a little different this year, so I gathered a collection of things inspired by something you love. I hope every little part of this archive makes you smile, and that Ealu finds a special place in your collection.</p>
+<p class="sig">This was all made for you.</p>
+</div>
+</section>
+</main>
+<footer>The archive is restored when you say so. <button id="reset">Start over</button></footer>
+<canvas id="fx"></canvas>
 <script>
-const answers={1:"the index",2:"seven",3:"1742",4:"the collector",5:"the last page"};
-const hints={
-1:["Treat the letters as one pool; the spaces may be misleading.","There are two words: a three-letter article followed by a five-letter record term."],
-2:["This is a number written as a word.","It names the drawer identified by the earlier index."],
-3:["Follow the age clues, not the order printed on the cards.","Photograph first, then ledger, key, and recording."],
-4:["The note distinguishes the person who keeps the collection from the objects kept.","The phrase begins with a three-letter article; the second word describes someone who gathers things."],
-5:["The phrase tells you where the final record is located.","It consists of three words and refers to the concluding page of a document."]
-};
-let hintCounts={};
-let unlocked=Number(localStorage.getItem("forgottenArchiveUnlocked")||0);
-function showUnlocked(){for(let i=1;i<=unlocked;i++)document.getElementById("case"+i).classList.remove("hidden");if(unlocked>=5)document.getElementById("reveal").classList.remove("hidden");document.getElementById("welcome").classList.toggle("hidden",unlocked>0)}
-function startArchive(){if(unlocked===0)unlocked=1;localStorage.setItem("forgottenArchiveUnlocked",unlocked);showUnlocked();document.getElementById("case1").scrollIntoView({behavior:"smooth"})}
-function norm(s){return s.toLowerCase().trim().replace(/[’']/g,"").replace(/\s+/g," ")}
-function check(n){const el=document.getElementById("a"+n),feedback=document.getElementById("f"+n);if(norm(el.value)===answers[n]){feedback.textContent="RECORD RESTORED. NEXT FILE UNSEALED.";if(n===5){document.getElementById("case5").classList.add("hidden");document.getElementById("reveal").classList.remove("hidden");localStorage.setItem("forgottenArchiveUnlocked",5);document.getElementById("reveal").scrollIntoView({behavior:"smooth"});return}unlocked=Math.max(unlocked,n+1);localStorage.setItem("forgottenArchiveUnlocked",unlocked);document.getElementById("case"+(n+1)).classList.remove("hidden");document.getElementById("case"+(n+1)).scrollIntoView({behavior:"smooth"})}else feedback.textContent="NO MATCH. THE RECORD REMAINS INACCESSIBLE."}
-function hint(n){hintCounts[n]=(hintCounts[n]||0)+1;const arr=hints[n];document.getElementById("f"+n).textContent="HINT "+Math.min(hintCounts[n],2)+": "+arr[Math.min(hintCounts[n]-1,1)]}
-showUnlocked();
-</script></body></html>
+const $=s=>document.querySelector(s);
+const P=[
+{t:"The lid of the box",m:"File one. A message was taped inside the lid.",
+ b:'<div class="slip big">WDSHZRUPV<span class="note" style="font-size:15px;letter-spacing:0;text-align:left">Pencilled underneath: “Back three, every letter.”</span></div>',
+ q:"Who does the message name?",a:["tapeworms","thetapeworms"],
+ h:["This is a Caesar cipher. Every letter has been moved forward in the alphabet by the same amount.","Move each letter back three places. W becomes T, D becomes A."]},
+{t:"The drawer",m:"File two. Five items were found, labelled A to E, with a note about their ages.",
+ b:'<div class="slip">A  Torn setlist\nB  Cracked metronome\nC  Ivory piano key\nD  Cassette tape\nE  Folded letter\n\n• The piano key is the oldest thing in the drawer.\n• The metronome is older than the setlist.\n• The letter was written after the setlist was torn, but before the tape was recorded.</div>',
+ q:"Write the letters from oldest to newest.",a:["cbaed"],
+ h:["Start with the only clue that names an oldest item.","Key, then metronome, then setlist. The letter sits between the setlist and the tape."]},
+{t:"The archivist’s margin",m:"File three. A page of handwriting, with the lines oddly aligned.",
+ b:'<div class="slip">Pencil marks all over the sheet music.\nIn the corner, a chord nobody plays the same way twice.\nAnother page, another key change.\nNothing here is in tune with anything else.\nOver the lid, a thick layer of dust.\n<span class="note">At the bottom: “Read the beginnings.”</span></div>',
+ q:"Which instrument is hiding in the margin?",a:["piano"],
+ h:["Read only the first letter of each line, top to bottom.","Five letters. It has eighty-eight keys."]},
+{t:"The record sleeve",m:"File four. Raised marks were pressed into the back of a sleeve.",
+ b:'<div class="slip big" style="letter-spacing:.18em">-- . -- . -. - ---<span class="note" style="font-size:15px;letter-spacing:0;text-align:left">The gaps mark the end of each letter.</span></div>',
+ q:"Only the first word of a Latin phrase survived. What is it?",a:["memento"],
+ h:["Dots and dashes: this is Morse code.","The first symbol, --, is M. The phrase is a reminder about mortality, and this is its first word."]},
+{t:"The last label",m:"File five. One card remained in the empty case, with no title.",
+ b:'<div class="slip">I scroll without a page.\nI click without a lock.\nI have a tail, but I was never alive.\nI fit in one hand, and I go everywhere you point.</div>',
+ q:"What am I?",a:["mouse","amouse","themouse","computermouse"],
+ h:["It lives on a desk and is guided by hand.","Five letters. Look at the last exhibit in the collection."]}
+];
+const G=[["Custom music-themed blanket","Textile"],["Custom pillow","Printed textile"],["Custom phone case","Protective accessory"],["Mini CD","Music keepsake"],["Custom novelty dollar bills","Double-sided prints"],["Keychain","Personal accessory"],["Mini album NFC keychain","Interactive music keepsake"],["Custom handheld fan","Portable accessory"],["Glowing photo keychain","Illuminated keepsake"],["LED display case","Wood frame, acrylic cover, warm light"],["Felt colour collection","Forty-colour set"],["Ealu, the wooden mouse","Handcrafted real wood, glazed finish, manual wheel and gear. One of one."]];
+let st=0;try{st=+localStorage.getItem("fa2")||0}catch(e){}
+const save=()=>{try{localStorage.setItem("fa2",st)}catch(e){}};
+const norm=s=>s.toLowerCase().replace(/[^a-z]/g,"");
+$("#slots").innerHTML=P.map((_,i)=>`<span class="slot" id="s${i}">${i+1}</span>`).join("");
+$("#files").innerHTML=P.map((p,i)=>`<section class="file hidden" id="f${i}"><h2>${p.t}</h2><p class="meta">${p.m}</p>${p.b}<div class="restored">RESTORED</div><label class="ask" for="i${i}">${p.q}</label><div class="row"><input id="i${i}" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn" data-c="${i}">Restore</button><button class="btn ghost" data-h="${i}">Hint</button></div><div class="fb" id="m${i}" aria-live="polite"></div></section>`).join("");
+$("#grid").innerHTML=G.map((g,i)=>`<div class="gift${i==11?" star":""}" style="animation-delay:${i*70}ms"><b>${g[0]}</b><small>${g[1]}</small></div>`).join("");
+const hc={};
+function render(go){
+ $("#hero").classList.toggle("hidden",st>0);
+ P.forEach((_,i)=>{const f=$("#f"+i);f.classList.toggle("hidden",i>st-1&&!(st>=5));f.classList.toggle("done",i<st);$("#s"+i).classList.toggle("on",i<st);const inp=$("#i"+i);inp.disabled=i<st;if(i<st&&!inp.value)inp.value=P[i].a[0]});
+ $("#reveal").classList.toggle("hidden",st<5);
+ if(go!==undefined)setTimeout(()=>(go==="reveal"?$("#reveal"):$("#f"+go)).scrollIntoView({behavior:"smooth",block:"start"}),250);
+}
+function check(i){
+ const v=norm($("#i"+i).value),m=$("#m"+i);
+ if(P[i].a.includes(v)){m.textContent="";st=Math.max(st,i+1);save();render(i<4?i+1:"reveal");if(i==4)confetti()}
+ else{m.textContent=v?"That doesn’t fit. Check the letters again.":"Type your answer first.";m.className="fb bad";const f=$("#f"+i);f.classList.remove("shake");void f.offsetWidth;f.classList.add("shake")}
+}
+document.addEventListener("click",e=>{
+ const c=e.target.dataset.c,h=e.target.dataset.h;
+ if(c!==undefined)check(+c);
+ if(h!==undefined){const i=+h;hc[i]=(hc[i]||0)+1;const m=$("#m"+i);m.className="fb";m.textContent="Hint "+Math.min(hc[i],2)+": "+P[i].h[Math.min(hc[i],2)-1]}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT")check(+e.target.id.slice(1))});
+$("#start").onclick=()=>{st=1;save();render(0)};
+$("#open").onclick=()=>{$("#expo").classList.remove("hidden");document.querySelectorAll(".gift").forEach(g=>g.classList.add("show"));$("#open").classList.add("hidden");setTimeout(()=>$("#expo").scrollIntoView({behavior:"smooth"}),150)};
+$("#reset").onclick=()=>{st=0;save();location.reload()};
+function confetti(){
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ const c=$("#fx"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
+ const col=["#c9a867","#9a3524","#e3d3ae","#7a5c2e"];
+ const ps=Array.from({length:110},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.6,w:6+Math.random()*7,h:10+Math.random()*9,r:Math.random()*6,vr:(Math.random()-.5)*.2,vy:2+Math.random()*3,vx:(Math.random()-.5)*2,c:col[Math.random()*4|0]}));
+ let n=0;(function f(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.y+=p.vy;p.x+=p.vx+Math.sin(p.y/40);p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()});if(++n<260)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})();
+}
+render();
+if(st>=5)$("#open").click();
+</script>
+</body>
+</html>
