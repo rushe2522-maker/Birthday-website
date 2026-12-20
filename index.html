@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#211811">
+<title>The Will Wood Archive — Private Collection</title>
+<style>
+:root{--ink:#251b15;--paper:#e9ddc4;--paper2:#d8c6a5;--gold:#ad8950;--muted:#77634a;--line:#b9a27c;--dark:#17110d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at top,#453323 0,#211811 52%,#120e0b 100%);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+a{color:inherit}.wrap{max-width:1050px;margin:auto;padding:22px}.paper{background:var(--paper);border:1px solid var(--gold);box-shadow:0 18px 55px #0008;position:relative}
+.paper:before{content:"";position:absolute;inset:9px;border:1px solid #ad895055;pointer-events:none}
+header{padding:48px 28px 35px;text-align:center;background:linear-gradient(135deg,#eee3ce,#d9c7a5);overflow:hidden}
+.kicker{font:11px/1.5 "Courier New",monospace;letter-spacing:.23em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(35px,7vw,68px);line-height:.95;margin:17px 0 12px;font-weight:normal;letter-spacing:.025em}
+.subtitle{font-style:italic;color:#66533c;font-size:17px}
+.rule{display:flex;align-items:center;gap:12px;justify-content:center;margin:23px auto 0;color:var(--gold);font-size:18px}.rule:before,.rule:after{content:"";height:1px;background:var(--line);width:65px}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:13px;background:#33251b;color:#eadfc9;border-top:1px solid #98784b;border-bottom:1px solid #98784b;position:sticky;top:0;z-index:5}
+nav a{text-decoration:none;font:11px "Courier New",monospace;letter-spacing:.1em;text-transform:uppercase;padding:9px 11px;border:1px solid transparent}nav a:hover{border-color:#ad8950;color:#f5dcae}
+main{padding:30px clamp(18px,4vw,48px) 45px}
+section{scroll-margin-top:72px;margin:0 0 42px}
+.section-head{border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:18px;display:flex;align-items:baseline;gap:12px}
+.num{font:12px "Courier New",monospace;color:#987447}.section-head h2{font-size:27px;font-weight:normal;margin:0}.desc{color:#705c43;font-style:italic;margin:0 0 20px}
+.intro{font-size:17px;line-height:1.7;max-width:750px;margin:20px auto 0;text-align:center}
+.seal{display:inline-block;border:1px solid var(--gold);border-radius:50%;width:72px;height:72px;line-height:70px;color:#987447;font:11px "Courier New",monospace;letter-spacing:.1em;margin-top:25px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:#f0e6d2;border:1px solid #bba47b;padding:15px;min-height:170px;position:relative}
+.card .id{font:10px "Courier New",monospace;color:#987447;letter-spacing:.12em}
+.card h3{font-size:19px;font-weight:normal;margin:9px 0 7px}.card p{font-size:13px;line-height:1.5;color:#6e5a42;margin:0}
+.tag{display:inline-block;margin-top:12px;border:1px solid #c2ad87;padding:4px 7px;font:9px "Courier New",monospace;letter-spacing:.08em;text-transform:uppercase;color:#79613d}
+.album-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.album{background:#dfd0b2;border:1px solid #b39a6d;padding:15px;text-align:center;min-height:155px;display:flex;flex-direction:column;justify-content:center}
+.album .stamp{font:10px "Courier New",monospace;color:#967444;letter-spacing:.14em}.album h3{font-size:18px;font-weight:normal;margin:12px 0 5px}.album p{font-size:12px;color:#705c43;margin:0;font-style:italic}
+.exhibit{display:grid;grid-template-columns:1fr 1.2fr;gap:20px;align-items:center;background:#ded0b4;border:1px solid var(--line);padding:18px}
+.mouse-art{min-height:210px;display:grid;place-items:center;background:linear-gradient(145deg,#4b3525,#211811);color:#e8d8b7;text-align:center;padding:20px;border:5px solid #8b6a40;outline:1px solid #d2b987;outline-offset:-10px}
+.mouse-art .wheel{font-size:60px;display:block}.mouse-art small{font:10px "Courier New",monospace;letter-spacing:.18em}
+.exhibit h3{font-size:25px;font-weight:normal;margin:5px 0 10px}.exhibit p{line-height:1.65;color:#66523a}
+.letterbox{background:#d7c4a0;border:1px solid #a88b5a;padding:22px;text-align:center}
+.letter{display:none;text-align:left;max-width:650px;margin:20px auto 0;padding:25px;background:#f1e7d2;border:1px solid #b9a27c;line-height:1.8;white-space:pre-line}
+button{background:#34251a;color:#f1e4ca;border:1px solid #a98750;padding:12px 18px;font:11px "Courier New",monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+button:hover{background:#533b27}
+.footer{text-align:center;padding:24px;background:#302219;color:#d9c7a5;font:10px/1.7 "Courier New",monospace;letter-spacing:.12em}
+.smallprint{font-size:11px;color:#786448;line-height:1.6}
+@media(max-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.album-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.exhibit{grid-template-columns:1fr}.wrap{padding:10px}header{padding:38px 18px 28px}nav a{padding:8px 7px;font-size:10px}}
+@media(max-width:390px){.grid{grid-template-columns:1fr}.card{min-height:0}}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="paper">
+<header id="top">
+<div class="kicker">A private collection · Birthday exhibition · Est. 2026</div>
+<h1>THE WILL WOOD<br>ARCHIVE</h1>
+<div class="subtitle">An assortment of curiosities, keepsakes &amp; musical artefacts</div>
+<div class="rule">✦ &nbsp; No. 001 &nbsp; ✦</div>
+<div class="intro">Welcome to a small exhibition assembled for one very special visitor. Every object has its own story; together, they make a collection worth keeping.</div>
+<div class="seal">PRIVATE<br>ARCHIVE</div>
+</header>
+<nav>
+<a href="#collection">The collection</a><a href="#albums">Album archive</a><a href="#ealu">Ealu exhibit</a><a href="#letter">A letter</a>
+</nav>
+<main>
+<section id="collection">
+<div class="section-head"><span class="num">01 /</span><h2>The Collection</h2></div>
+<p class="desc">A catalogue of the birthday keepsakes.</p>
+<div class="grid">
+<article class="card"><div class="id">EXHIBIT 001</div><h3>Custom Blanket</h3><p>A soft, made-to-order keepsake for the collection.</p><span class="tag">Textile · Personal edition</span></article>
+<article class="card"><div class="id">EXHIBIT 002</div><h3>Custom Pillow</h3><p>A small companion piece, printed especially for this occasion.</p><span class="tag">Textile · Personal edition</span></article>
+<article class="card"><div class="id">EXHIBIT 003</div><h3>Custom Phone Case</h3><p>A pocket-sized piece of fan-made artwork.</p><span class="tag">Everyday artefact</span></article>
+<article class="card"><div class="id">EXHIBIT 004</div><h3>Mini CD</h3><p>A miniature music keepsake for the archive.</p><span class="tag">Music memorabilia</span></article>
+<article class="card"><div class="id">EXHIBIT 005</div><h3>Custom Dollar Bills</h3><p>Novelty collectible notes featuring a familiar face.</p><span class="tag">Novelty · Limited keepsake</span></article>
+<article class="card"><div class="id">EXHIBIT 006</div><h3>Keychain</h3><p>A little everyday reminder to take along.</p><span class="tag">Wearable collectible</span></article>
+<article class="card"><div class="id">EXHIBIT 007</div><h3>Mini Album NFC Keychain</h3><p>A miniature album-inspired keepsake with NFC functionality.</p><span class="tag">Music memorabilia</span></article>
+<article class="card"><div class="id">EXHIBIT 008</div><h3>Custom Handheld Fan</h3><p>A personalised fan-made accessory.</p><span class="tag">Personal edition</span></article>
+<article class="card"><div class="id">EXHIBIT 009</div><h3>Glowing Photo Keychain</h3><p>A custom photo keepsake with a light-up feature.</p><span class="tag">Illuminated artefact</span></article>
+<article class="card"><div class="id">EXHIBIT 010</div><h3>LED Display Case</h3><p>A warm-lit display home for the collection's mechanical curiosity.</p><span class="tag">Display apparatus</span></article>
+<article class="card"><div class="id">EXHIBIT 011</div><h3>Felt Colour Set</h3><p>A collection of colourful craft sheets for handmade finishing touches.</p><span class="tag">Workshop materials</span></article>
+</div>
+<p class="smallprint">Catalogue note: this page records the gifts discussed for the exhibition. Add, remove or rename entries in this file whenever the collection changes.</p>
+</section>
+<section id="albums">
+<div class="section-head"><span class="num">02 /</span><h2>The Album Archive</h2></div>
+<p class="desc">Four album-era entries, filed as a listening collection.</p>
+<div class="album-grid">
+<div class="album"><div class="stamp">RECORD 001</div><h3>Everything Is a Lot</h3><p>Album archive</p></div>
+<div class="album"><div class="stamp">RECORD 002</div><h3>SELF-iSH</h3><p>Album archive</p></div>
+<div class="album"><div class="stamp">RECORD 003</div><h3>The Normal Album</h3><p>Album archive</p></div>
+<div class="album"><div class="stamp">RECORD 004</div><h3>“In case I make it,”</h3><p>Album archive</p></div>
+</div>
+<p class="smallprint">Album names are listed as catalogue entries. Add your own legally obtained artwork or personal photos if you'd like images here.</p>
+</section>
+<section id="ealu">
+<div class="section-head"><span class="num">03 /</span><h2>The Ealu Exhibit</h2></div>
+<p class="desc">A mechanical curiosity, handcrafted for this collection.</p>
+<div class="exhibit">
+<div class="mouse-art"><div><span class="wheel">⚙</span><small>SPECIMEN No. 001<br>WOODEN MECHANICAL COMPANION</small></div></div>
+<div><div class="num">SPECIAL EXHIBIT · EALU</div><h3>A Little Mechanical Wonder</h3><p>A small wooden Ealu mouse, made especially for this birthday collection. Crafted from real wood and finished with a glaze, its wheel and gear are designed to move by hand.</p><p><b>Material:</b> Natural wood<br><b>Finish:</b> Glazed<br><b>Mechanism:</b> Manual movement<br><b>Classification:</b> Mechanical curiosity</p><span class="tag">One-of-one birthday keepsake</span></div>
+</div>
+</section>
+<section id="letter">
+<div class="section-head"><span class="num">04 /</span><h2>A Personal Letter</h2></div>
+<p class="desc">A note reserved for the guest of honour.</p>
+<div class="letterbox">
+<div class="kicker">Correspondence · To the birthday guest</div>
+<h3 style="font-weight:normal;font-size:23px">A sealed note awaits</h3>
+<p style="font-style:italic;color:#705c43">Some things in this collection can't be catalogued.</p>
+<button id="openLetter" type="button">Open the letter</button>
+<div class="letter" id="letterText">Dear you,
+
+Happy birthday! I put this little collection together because I wanted to give you things that remind you of something you love.
+
+I hope every item makes you smile, and that the Ealu exhibit becomes a favourite.
+
+Thank you for being you. Have the best birthday.
+
+With love,
+Your sibling</div>
+</div>
+<p class="smallprint">You can personalise the letter by editing the text inside the element with id="letterText" in index.html.</p>
+</section>
+</main>
+<div class="footer">THE WILL WOOD ARCHIVE · PRIVATE COLLECTION<br>CURATED WITH CARE · BIRTHDAY EDITION · 2026</div>
+</div></div>
+<script>
+document.getElementById('openLetter').addEventListener('click',function(){
+ const letter=document.getElementById('letterText');
+ const open=letter.style.display==='block';
+ letter.style.display=open?'none':'block';
+ this.textContent=open?'Open the letter':'Close the letter';
+});
+</script>
+</body>
+</html>
