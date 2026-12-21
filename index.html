@@ -3,147 +3,854 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>random bs go</title>
-<meta name="claude:search" content="A fan-made, five-part puzzle game with a dark vaudeville-circus look: crack a cipher, order evidence, read an acrostic, decode Morse and solve a riddle, then take an encore. Inspired by the music of Will Wood. Looks like a red-and-black theatre bill.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Special+Elite&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0b0b0d">
+<title>SELF / ARCHIVE</title>
+<meta name="description" content="A fan-made ten-question identity-and-memory puzzle experience inspired by the themes and atmosphere of SELF-iSH.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
-:root{--bg:#f2e8d0;--card:#fbf4e2;--ink:#1b1212;--muted:#6a5547;--red:#b3202a;--gold:#a8741a;--line:#cdbb94;--paper:#fffaf0;
---disp:'Abril Fatface',Georgia,serif;--serif:'Cormorant Garamond',Georgia,serif;--type:'Special Elite','Courier New',monospace;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e0909;--card:#1a1111;--ink:#f3e9d2;--muted:#b09c88;--red:#e0343f;--gold:#e3a72f;--line:#4a2a2a;--paper:#eadcba}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0e0909;--card:#1a1111;--ink:#f3e9d2;--muted:#b09c88;--red:#e0343f;--gold:#e3a72f;--line:#4a2a2a;--paper:#eadcba}
-*{box-sizing:border-box}html{height:100%;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 80px)}
-body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:500 20px/1.55 var(--serif)}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
-.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:3px solid var(--red)}
-.tent{height:10px;background:repeating-linear-gradient(90deg,var(--red) 0 22px,var(--ink) 22px 44px)}
-.bar div.in{max-width:760px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px;font:14px var(--type);letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
-.slots{display:flex;gap:6px}.slot{width:28px;height:28px;border:2px solid var(--line);display:grid;place-items:center;font:12px var(--type);color:var(--muted);transition:.3s;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
-.slot.on{border-color:var(--red);background:var(--red);color:#fff;transform:rotate(-6deg)}
-main{max-width:760px;margin:auto;padding:0 18px 60px}
-.hero{padding:56px 0 30px}
-.hero small{font:14px var(--type);letter-spacing:.2em;color:var(--red);text-transform:uppercase}
-.hero h1{font:400 clamp(3rem,14vw,6.4rem)/.92 var(--disp);margin:10px 0 22px}
-.hero h1 em{color:var(--red);font-style:normal;display:block;transform:rotate(-2deg);transform-origin:left}
-.hero p{max-width:44ch;color:var(--muted);margin:0 0 12px}
-.btn{font:400 17px var(--disp);letter-spacing:.04em;background:var(--red);color:#fff;border:0;padding:12px 22px;cursor:pointer;min-height:46px;margin:8px 8px 0 0;box-shadow:4px 4px 0 var(--ink)}
-.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
-.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink);box-shadow:none}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.file{margin:36px 0;scroll-margin-top:90px}
-.file h2{font:400 clamp(1.7rem,6vw,2.3rem)/1.1 var(--disp);margin:0 0 4px}
-.file .meta{color:var(--muted);margin:0 0 16px;font-style:italic}
-.slip{background:var(--paper);color:#241818;padding:24px 22px;font:16px/1.8 var(--type);border:2px solid #241818;box-shadow:6px 6px 0 var(--red);white-space:pre-line;overflow-x:auto;transform:rotate(-.5deg)}
-.slip.big{font-size:clamp(1.5rem,7vw,2.3rem);letter-spacing:.14em;text-align:center;padding:30px 12px}
-.slip .note{display:block;margin-top:14px;font-style:italic;color:#6a4a3a}
-.ask{display:block;margin:26px 0 6px;color:var(--muted)}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-input{flex:1 1 220px;max-width:360px;min-height:48px;background:transparent;border:0;border-bottom:3px solid var(--gold);color:var(--ink);font:22px var(--type);padding:6px 2px;border-radius:0}
-input:focus{outline:none;border-color:var(--red)}
-.fb{min-height:28px;margin-top:10px;font-size:18px;color:var(--muted)}.fb.bad{color:var(--red)}
-.shake{animation:shake .35s}@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
-.file.done .slip{opacity:.6}.file.done .row,.file.done .fb{display:none}
-.restored{display:none;font:15px var(--type);color:var(--red);border:3px solid var(--red);padding:4px 12px;margin-top:14px;transform:rotate(-4deg);letter-spacing:.1em}
-.file.done .restored{display:inline-block;animation:press .4s cubic-bezier(.2,1.6,.4,1)}@keyframes press{from{transform:scale(2.2) rotate(-14deg);opacity:0}}
-.hidden{display:none!important}
-.reveal{text-align:center;padding:60px 0 20px}
-.reveal h2{font:400 clamp(2.6rem,12vw,5rem)/.95 var(--disp);margin:0 0 20px}.reveal h2 em{color:var(--red);font-style:normal}
-.reveal p{margin:0 auto 14px;max-width:38ch;color:var(--muted)}
-.bill{background:var(--paper);color:#241818;border:3px double #241818;padding:26px 20px;margin:26px auto;max-width:460px;font:16px/2 var(--type);transform:rotate(.6deg)}
-.bill b{display:block;font:400 1.5rem var(--disp);letter-spacing:.05em;margin-bottom:8px}
-.letter{background:var(--paper);color:#241818;border:2px solid #241818;box-shadow:6px 6px 0 var(--red);transform:rotate(.4deg)}
-footer{text-align:center;color:var(--muted);font-size:15px;padding:10px 18px 40px}
-footer button{background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit}
-#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:root {
+  color-scheme: dark;
+  --bg: #0b0b0d;
+  --panel: #111114;
+  --paper: #f0eee7;
+  --ink: #f0eee7;
+  --muted: #85838a;
+  --line: #323137;
+  --red: #ff3b45;
+  --acid: #d3ff43;
+  --mono: "DM Mono", "Courier New", monospace;
+  --sans: "Space Grotesk", Arial, sans-serif;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* { box-sizing: inherit; }
+
+html {
+  min-height: 100%;
+  scroll-padding-top: 90px;
+}
+
+body {
+  min-height: 100%;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 50% -20%, #28252d 0, transparent 52%),
+    var(--bg);
+  color: var(--ink);
+  font: 400 17px/1.6 var(--sans);
+  transition: background .4s, color .4s;
+}
+
+body::after {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  content: "";
+  opacity: .11;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.24'/%3E%3C/svg%3E");
+  mix-blend-mode: screen;
+}
+
+button, input { font: inherit; }
+
+button:focus-visible, input:focus-visible {
+  outline: 3px solid var(--acid);
+  outline-offset: 4px;
+}
+
+.topbar {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 10;
+  border-bottom: 1px solid var(--line);
+  background: rgba(11, 11, 13, .88);
+  backdrop-filter: blur(14px);
+}
+
+.topbar-inner {
+  width: min(920px, 100%);
+  min-height: 58px;
+  margin: auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand, .status, .eyebrow, .question-meta, .counter, .small-label {
+  font: 500 11px/1.4 var(--mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.brand { color: var(--paper); }
+.brand span { color: var(--red); }
+.status { color: var(--muted); text-align: right; }
+
+main {
+  width: min(760px, 100%);
+  margin: auto;
+  padding: 0 22px 80px;
+}
+
+.hero {
+  min-height: min(760px, calc(100svh - 58px));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 72px 0;
+}
+
+.eyebrow { color: var(--red); }
+
+.hero h1 {
+  max-width: 700px;
+  margin: 20px 0;
+  font-size: clamp(4rem, 16vw, 8.6rem);
+  font-weight: 700;
+  line-height: .78;
+  letter-spacing: -.105em;
+  text-transform: uppercase;
+}
+
+.hero h1 span {
+  display: block;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--paper);
+}
+
+.hero-copy {
+  max-width: 44ch;
+  color: #bab8be;
+}
+
+.hero-note {
+  margin-top: 20px;
+  color: var(--muted);
+  font: 12px/1.8 var(--mono);
+  letter-spacing: .04em;
+}
+
+.btn {
+  min-height: 48px;
+  margin-top: 20px;
+  padding: 12px 20px;
+  border: 1px solid var(--red);
+  background: var(--red);
+  color: #fff;
+  cursor: pointer;
+  font: 500 12px var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  transition: transform .15s, background .2s, color .2s;
+}
+
+.btn:hover { transform: translateY(-2px); }
+
+.btn.secondary {
+  border-color: var(--line);
+  background: transparent;
+  color: var(--ink);
+}
+
+.btn.secondary:hover {
+  border-color: var(--acid);
+  color: var(--acid);
+}
+
+#questions { min-height: 1px; }
+
+.question {
+  padding: 44px 0 52px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 82px;
+  animation: enter .4s ease both;
+}
+
+@keyframes enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.question.hidden, .hidden { display: none !important; }
+
+.question-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 6px;
+}
+
+.question h2 {
+  margin: 0;
+  font-size: clamp(1.7rem, 7vw, 2.8rem);
+  line-height: 1.05;
+  letter-spacing: -.06em;
+}
+
+.question-meta, .counter { color: var(--muted); }
+
+.prompt {
+  margin: 0 0 20px;
+  color: var(--muted);
+}
+
+.artifact {
+  position: relative;
+  overflow: hidden;
+  margin: 22px 0 24px;
+  padding: clamp(20px, 6vw, 34px);
+  border: 1px solid #49464f;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.035), transparent 46%),
+    var(--panel);
+  color: var(--paper);
+  box-shadow: 8px 8px 0 rgba(255, 59, 69, .13);
+  font: 14px/1.9 var(--mono);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.artifact::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 5px 8px;
+  background: var(--red);
+  color: #fff;
+  content: "RECOVERED";
+  font: 9px var(--mono);
+  letter-spacing: .12em;
+}
+
+.artifact.big {
+  text-align: center;
+  font-size: clamp(1.4rem, 7vw, 2.5rem);
+  letter-spacing: .1em;
+}
+
+.artifact .annotation {
+  display: block;
+  margin-top: 16px;
+  color: #aaa6ae;
+  font-size: 12px;
+  letter-spacing: 0;
+  text-align: left;
+}
+
+.ask {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--paper);
+}
+
+.answer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.answer-row input {
+  flex: 1 1 220px;
+  width: 100%;
+  max-width: 390px;
+  min-height: 48px;
+  padding: 8px 3px;
+  border: 0;
+  border-bottom: 1px solid #77737d;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 16px var(--mono);
+}
+
+.answer-row input:focus { border-bottom-color: var(--acid); }
+
+.answer-row .btn { margin-top: 8px; }
+
+.feedback {
+  min-height: 28px;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.feedback.bad { color: var(--red); }
+
+.hint {
+  margin-top: 12px;
+  color: var(--acid);
+  font-size: 14px;
+}
+
+.question.done .artifact { opacity: .56; }
+.question.done .answer-row,
+.question.done .feedback,
+.question.done .hint,
+.question.done .ask { display: none; }
+
+.restored {
+  display: none;
+  margin-top: 16px;
+  color: var(--acid);
+  font: 11px var(--mono);
+  letter-spacing: .2em;
+}
+
+.question.done .restored { display: block; }
+
+body.hijacked {
+  --red: #d3ff43;
+  --acid: #ff3b45;
+  --line: #4b512b;
+  background:
+    repeating-linear-gradient(0deg, rgba(211,255,67,.025) 0 1px, transparent 1px 4px),
+    radial-gradient(ellipse at 50% -20%, #24291a 0, transparent 58%),
+    #090b08;
+}
+
+body.hijacked .topbar {
+  background: rgba(9, 11, 8, .91);
+}
+
+body.hijacked .brand::after {
+  content: " / SIGNAL LOST";
+  color: var(--acid);
+}
+
+body.hijacked .artifact {
+  border-color: #788439;
+  box-shadow: 8px 8px 0 rgba(211, 255, 67, .14);
+}
+
+body.hijacked .artifact::before {
+  content: "UNAUTHORIZED";
+  background: var(--acid);
+  color: #111;
+}
+
+body.hijacked .hero h1 span {
+  -webkit-text-stroke-color: var(--acid);
+}
+
+.hijack-banner {
+  display: none;
+  margin: 12px 0 26px;
+  padding: 12px 14px;
+  border: 1px solid var(--acid);
+  color: var(--acid);
+  font: 11px/1.7 var(--mono);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  animation: flicker 2.8s infinite;
+}
+
+body.hijacked .hijack-banner { display: block; }
+
+@keyframes flicker {
+  0%, 94%, 100% { opacity: 1; }
+  95% { opacity: .35; }
+  97% { opacity: .8; }
+}
+
+.final {
+  padding: 70px 0 20px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+.final h2 {
+  margin: 0 0 12px;
+  font-size: clamp(3rem, 13vw, 6rem);
+  line-height: .9;
+  letter-spacing: -.08em;
+  text-transform: uppercase;
+}
+
+.final p { color: var(--muted); }
+
+.letter {
+  max-width: 560px;
+  margin: 28px auto 0;
+  padding: clamp(24px, 7vw, 48px);
+  border: 1px solid #55515c;
+  background: #f0eee7;
+  color: #151416;
+  box-shadow: 9px 9px 0 var(--red);
+  text-align: left;
+  transform: rotate(.2deg);
+}
+
+.letter .small-label {
+  margin: 0 0 30px;
+  color: #655f68;
+}
+
+.letter .message {
+  margin: 0;
+  font-size: clamp(1.7rem, 7vw, 2.5rem);
+  line-height: 1.35;
+  text-align: center;
+}
+
+.sealed {
+  max-width: 400px;
+  margin: 30px auto 0;
+  padding: 32px 22px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.sealed p { margin: 0; }
+.sealed .envelope { margin: 14px 0; font-size: 2.6rem; }
+
+footer {
+  padding: 12px 20px 40px;
+  color: var(--muted);
+  text-align: center;
+  font: 11px/1.8 var(--mono);
+}
+
+footer button {
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-decoration: underline;
+}
+
+#fx {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+}
+
+@media (max-width: 480px) {
+  .topbar-inner { padding-inline: 15px; }
+  main { padding-inline: 18px; }
+  .hero { min-height: 78svh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
 </style>
 </head>
+
 <body>
-<div class="bar"><div class="tent"></div><div class="in"><span>random bs go</span><span class="slots" id="slots" aria-label="Progress"></span></div></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">SELF<span>-</span>ARCHIVE</div>
+    <div class="status" id="status" aria-live="polite">10 fragments / 0 restored</div>
+  </div>
+</header>
+
 <main>
-<section class="hero" id="hero">
-<small>solve ts so i can sleep</small>
-<h1>ai generated slop ah<em>website</em></h1>
-<p>Every self is an archive: the things you kept, the things you hid, and the things you forgot you had. This one has been loc-GOD THIS STUPID AI SLOP</p>
-<p>Solve 5 puzzles. thats all you need to know</p>
-<button class="btn" id="start">press this fukin button</button>
-</section>
-<div id="files"></div>
-<section class="reveal hidden" id="reveal">
-<h2>Happy<br><em>birthday.</em></h2>
-<p>open the fukin letter</p>
-<div class="bill"><b>Tonight’s Programme</b>Act I · nope<br>Act II · nuh uh<br>Act III · nah<br>Act IV · no<br>Finale · negative</div>
-<div id="sealed" style="max-width:420px;margin:30px auto 0"><div class="letter" style="text-align:center;padding:40px 24px"><p style="font:15px var(--type);letter-spacing:.12em;margin:0">PERSONAL CORRESPONDENCE</p><p style="font-size:2.4rem;margin:16px 0 4px">✉</p><p style="font-style:italic;margin:0">A letter left for you.</p></div><button class="btn" id="openLetter">Open the letter</button></div><div class="letter hidden" id="openedLetter" style="max-width:560px;margin:30px auto 0;text-align:left;padding:46px 30px"><p style="font:14px var(--type);letter-spacing:.12em;margin:0 0 30px">A NOTE FROM THE ARCHIVIST</p><p style="font-size:clamp(1.5rem,6vw,2.2rem);line-height:1.5;text-align:center;margin:0">Something is waiting upstairs.</p></div>
-<p style="font-size:14px;font-family:var(--type)">made wjth AI mkay</p>
-</section>
+  <section class="hero" id="hero">
+    <div class="eyebrow">A fan-made puzzle experience</div>
+    <h1>Who are<br><span>you?</span></h1>
+    <p class="hero-copy">
+      A record of a person, assembled from what remains.
+      Names, memories, impressions. Some of it is yours.
+    </p>
+    <p class="hero-note">
+      TEN FRAGMENTS. ONE INTERRUPTED RECORD.<br>
+      TAKE WHAT YOU NEED. LEAVE THE REST.
+    </p>
+    <div>
+      <button class="btn" id="start">Begin recovery</button>
+    </div>
+  </section>
+
+  <div class="hijack-banner" id="hijackBanner" aria-live="polite">
+    The archive is no longer under your control. Continue anyway.
+  </div>
+
+  <div id="questions"></div>
+
+  <section class="final hidden" id="final">
+    <div class="eyebrow">End of file</div>
+    <h2>Happy<br>birthday.</h2>
+    <p>The archive has nothing left to say.</p>
+
+    <div class="sealed" id="sealed">
+      <p class="small-label">PERSONAL CORRESPONDENCE</p>
+      <p class="envelope" aria-hidden="true">✉</p>
+      <p>A letter left for you.</p>
+      <button class="btn" id="openLetter">Open the letter</button>
+    </div>
+
+    <div class="letter hidden" id="openedLetter">
+      <p class="small-label">A NOTE FROM THE ARCHIVIST</p>
+      <p class="message">Something is waiting upstairs.</p>
+    </div>
+  </section>
 </main>
-<footer>Want to run the show again? <button id="reset">Start over</button></footer>
-<canvas id="fx"></canvas>
+
+<footer>
+  <button id="reset">Erase this run and start over</button>
+</footer>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
 <script>
-const $=s=>document.querySelector(s);
-const P=[
-{t:"The lid of the trunk",m:"File one. A message was taped inside the lid.",
- b:'<div class="slip big">WDSHZRUPV<span class="note" style="font-size:15px;letter-spacing:0;text-align:left">Pencilled underneath: “Back three, every letter.”</span></div>',
- q:"Who does the message name?",a:["tapeworms","thetapeworms"],
- h:["This is a Caesar cipher. Every letter has been moved forward in the alphabet by the same amount.","Move each letter back three places. W becomes T, D becomes A."]},
-{t:"The prop drawer",m:"File two. Five props, labelled A to E, with a note about their ages.",
- b:'<div class="slip">A  Torn setlist\nB  Cracked metronome\nC  Ivory piano key\nD  Cassette tape\nE  Folded letter\n\n• The piano key is the oldest thing in the drawer.\n• The metronome is older than the setlist.\n• The letter was written after the setlist was torn, but before the tape was recorded.</div>',
- q:"Write the letters from oldest to newest.",a:["cbaed"],
- h:["Start with the only clue that names an oldest item.","Key, then metronome, then setlist. The letter sits between the setlist and the tape."]},
-{t:"The stagehand’s margin",m:"File three. A page of handwriting, with the lines oddly aligned.",
- b:'<div class="slip">Pencil marks all over the sheet music.\nIn the corner, a chord nobody plays the same way twice.\nAnother page, another key change.\nNothing here is in tune with anything else.\nOver the lid, a thick layer of dust.\n<span class="note">At the bottom: “Read the beginnings.”</span></div>',
- q:"Which instrument is hiding in the margin?",a:["piano"],
- h:["Read only the first letter of each line, top to bottom.","Five letters. It has eighty-eight keys."]},
-{t:"The record sleeve",m:"File four. Raised marks were pressed into the back of a sleeve.",
- b:'<div class="slip big" style="letter-spacing:.18em">-- . -- . -. - ---<span class="note" style="font-size:15px;letter-spacing:0;text-align:left">The gaps mark the end of each letter.</span></div>',
- q:"Only the first word of a Latin phrase survived. What is it?",a:["memento"],
- h:["Dots and dashes: this is Morse code.","The first symbol, --, is M. The phrase is a reminder about mortality, and this is its first word."]},
-{t:"The last trunk",m:"File five. One card was left in the empty case, with no title.",
- b:'<div class="slip">I show you everything and keep nothing.\nI am the only one who looks just like you.\nI am silent, yet I copy your every move.\nYou only ever meet yourself when you meet me.</div>',
- q:"What am I?",a:["mirror","themirror","amirror"],
- h:["Who do you see when you look at yourself?","Six letters. It often hangs on a wall."]}
+const $ = (selector) => document.querySelector(selector);
+
+const puzzles = [
+  {
+    title: "The first name",
+    prompt: "Fragment 01. A name, hidden by a simple shift.",
+    artifact: `VHOI
+The margin says: “Back three.”`,
+    question: "What word was hidden?",
+    answers: ["self"],
+    hints: [
+      "This is a Caesar cipher. Move every letter backward through the alphabet.",
+      "V becomes S. E becomes B. The answer is a word about identity."
+    ]
+  },
+  {
+    title: "Inventory",
+    prompt: "Fragment 02. Objects recovered from an unlabeled drawer.",
+    artifact: `A  Photograph
+B  Key
+C  Ticket
+D  Mirror
+
+• The photograph is older than the ticket.
+• The key is older than the photograph.
+• The mirror was placed after the ticket.`,
+    question: "Write the objects’ letters from oldest to newest.",
+    answers: ["bacd"],
+    hints: [
+      "Begin with the object explicitly described as older than the photograph.",
+      "Key, photograph, ticket, mirror."
+    ]
+  },
+  {
+    title: "The margin",
+    prompt: "Fragment 03. The first letters survived the damage.",
+    artifact: `Names rubbed from the page.
+Every line starts again.
+Memory makes a poor witness.
+Only the edges remain.
+Read what was left.`,
+    question: "What word do the line beginnings spell?",
+    answers: ["nemor"],
+    hints: [
+      "Read the first letter of every line, top to bottom.",
+      "The result begins with N. It is an imperfect record of the past."
+    ]
+  },
+  {
+    title: "Secondhand",
+    prompt: "Fragment 04. The recording has been interrupted.",
+    artifact: `-- . -- . -. - --- 
+The gaps mark the end of each letter.`,
+    question: "What is the first word of the Latin phrase?",
+    answers: ["memento"],
+    hints: [
+      "Dots and dashes: translate the marks as Morse code.",
+      "The first symbol is M. The word means “remember.”"
+    ]
+  },
+  {
+    title: "The other face",
+    prompt: "Fragment 05. Someone has written over the original description.",
+    artifact: `I copy every movement.
+I return a face without keeping it.
+I show you a familiar stranger.
+I never speak first.`,
+    question: "What am I?",
+    answers: ["mirror", "a mirror", "the mirror"],
+    hints: [
+      "You meet this object when you look at your reflection.",
+      "It has six letters and shows you your own face."
+    ]
+  },
+  {
+    title: "Missing pieces",
+    prompt: "Fragment 06. A sequence was found on the back of the photograph.",
+    artifact: `2, 3, 5, 8, 12, ?`,
+    question: "What number comes next?",
+    answers: ["17"],
+    hints: [
+      "Look at how much is added each time.",
+      "The increases are +1, +2, +3, +4. The next increase is +5."
+    ]
+  },
+  {
+    title: "A borrowed voice",
+    prompt: "Fragment 07. One sentence is written in reverse.",
+    artifact: `I EM MA I`,
+    question: "Read the sentence backward. What does it say?",
+    answers: ["i am me", "iamme"],
+    hints: [
+      "Reverse the order of the letters and spaces.",
+      "It is a short statement of identity: “I am me.”"
+    ]
+  },
+  {
+    title: "The blank label",
+    prompt: "Fragment 08. A label remains, but its vowels are gone.",
+    artifact: `M _ M _ R Y
+A note below it reads: “What the mind keeps.”`,
+    question: "Complete the missing word.",
+    answers: ["memory"],
+    hints: [
+      "Fill in the vowels to make the word described by the note.",
+      "The word begins M-E-M and has six letters."
+    ]
+  },
+  {
+    title: "The last reflection",
+    prompt: "Fragment 09. A final instruction was scratched into the frame.",
+    artifact: `When there is nobody else in the room,
+who is left to answer?`,
+    question: "What is the answer?",
+    answers: ["you", "myself", "me", "i"],
+    hints: [
+      "The question points back toward the person reading it.",
+      "It is the person on the other side of the screen."
+    ]
+  },
+  {
+    title: "No title",
+    prompt: "Fragment 10. The last card has no heading.",
+    artifact: `I show you everything and keep nothing.
+I am the only one who looks just like you.
+I am silent, yet I copy your every move.
+You only ever meet yourself when you meet me.`,
+    question: "What am I?",
+    answers: ["mirror", "the mirror", "a mirror"],
+    hints: [
+      "Who do you see when you look at yourself?",
+      "Six letters. It often hangs on a wall."
+    ]
+  }
 ];
-let st=0,started=false;
-try{started=localStorage.getItem("twa_started")==="1";st=Math.max(0,Math.min(5,Number(localStorage.getItem("twa_progress"))||0))}catch(e){}
-const save=()=>{try{localStorage.setItem("twa_started",started?"1":"0");localStorage.setItem("twa_progress",String(st))}catch(e){}};
-const norm=s=>s.toLowerCase().replace(/[^a-z]/g,"");
-$("#slots").innerHTML=P.map((_,i)=>`<span class="slot" id="s${i}">${i+1}</span>`).join("");
-$("#files").innerHTML=P.map((p,i)=>`<section class="file hidden" id="f${i}"><h2>${p.t}</h2><p class="meta">${p.m}</p>${p.b}<div class="restored">RESTORED</div><label class="ask" for="i${i}">${p.q}</label><div class="row"><input id="i${i}" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn" data-c="${i}">Restore</button><button class="btn ghost" data-h="${i}">Hint</button></div><div class="fb" id="m${i}" aria-live="polite"></div></section>`).join("");
-const hc={};
-function render(go){
- $("#hero").classList.toggle("hidden",started);
- P.forEach((_,i)=>{
-  const f=$("#f"+i),inp=$("#i"+i),solved=i<st,open=started&&i===st;
-  f.classList.toggle("hidden",!solved&&!open);f.classList.toggle("done",solved);
-  $("#s"+i).classList.toggle("on",solved);inp.disabled=solved;
-  if(solved)inp.value=P[i].a[0];
- });
- $("#reveal").classList.toggle("hidden",st<5);
- if(go!==undefined)setTimeout(()=>(go==="reveal"?$("#reveal"):$("#f"+go)).scrollIntoView({behavior:"smooth",block:"start"}),250);
+
+let progress = 0;
+let started = false;
+let hijacked = false;
+const hintCount = {};
+
+try {
+  started = localStorage.getItem("self_archive_started") === "1";
+  progress = Math.max(0, Math.min(puzzles.length, Number(localStorage.getItem("self_archive_progress")) || 0));
+  hijacked = localStorage.getItem("self_archive_hijacked") === "1";
+} catch (_) {}
+
+const normalize = (value) =>
+  value.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+function save() {
+  try {
+    localStorage.setItem("self_archive_started", started ? "1" : "0");
+    localStorage.setItem("self_archive_progress", String(progress));
+    localStorage.setItem("self_archive_hijacked", hijacked ? "1" : "0");
+  } catch (_) {}
 }
-function check(i){
- if(!started||i!==st||st>=5)return;
- const v=norm($("#i"+i).value),m=$("#m"+i);
- if(P[i].a.includes(v)){m.textContent="";st++;save();render(st<5?st:"reveal");if(st===5)confetti()}
- else{m.textContent=v?"Not quite. Check the letters again.":"Type your answer first.";m.className="fb bad";const f=$("#f"+i);f.classList.remove("shake");void f.offsetWidth;f.classList.add("shake")}
+
+function buildQuestions() {
+  $("#questions").innerHTML = puzzles.map((puzzle, i) => `
+    <section class="question hidden" id="q${i}">
+      <div class="question-head">
+        <h2>${puzzle.title}</h2>
+        <span class="counter">${String(i + 1).padStart(2, "0")} / 10</span>
+      </div>
+      <p class="prompt">${puzzle.prompt}</p>
+      <div class="artifact">${puzzle.artifact}</div>
+      <div class="restored">FRAGMENT RESTORED</div>
+      <label class="ask" for="answer${i}">${puzzle.question}</label>
+      <div class="answer-row">
+        <input id="answer${i}" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button class="btn" data-check="${i}">Submit</button>
+        <button class="btn secondary" data-hint="${i}">Hint</button>
+      </div>
+      <div class="feedback" id="feedback${i}" aria-live="polite"></div>
+      <div class="hint" id="hint${i}" aria-live="polite"></div>
+    </section>
+  `).join("");
 }
-document.addEventListener("click",e=>{
- const c=e.target.dataset.c,h=e.target.dataset.h;
- if(c!==undefined)check(+c);
- if(h!==undefined){const i=+h;hc[i]=(hc[i]||0)+1;const m=$("#m"+i);m.className="fb";m.textContent="Hint "+Math.min(hc[i],2)+": "+P[i].h[Math.min(hc[i],2)-1]}
+
+function updateStatus() {
+  $("#status").textContent =
+    `${String(puzzles.length).padStart(2, "0")} fragments / ${progress} restored`;
+}
+
+function render(scrollTo) {
+  $("#hero").classList.toggle("hidden", started);
+
+  puzzles.forEach((_, i) => {
+    const section = $(`#q${i}`);
+    const solved = i < progress;
+    const open = started && i === progress && progress < puzzles.length;
+
+    section.classList.toggle("hidden", !solved && !open);
+    section.classList.toggle("done", solved);
+
+    const input = $(`#answer${i}`);
+    input.disabled = solved;
+
+    if (solved) input.value = puzzles[i].answers[0];
+  });
+
+  $("#final").classList.toggle("hidden", progress < puzzles.length);
+  document.body.classList.toggle("hijacked", hijacked);
+  updateStatus();
+
+  if (scrollTo !== undefined) {
+    window.setTimeout(() => {
+      const target = scrollTo === "final" ? $("#final") : $(`#q${scrollTo}`);
+      target?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 120);
+  }
+}
+
+function triggerHijack() {
+  hijacked = true;
+  save();
+  document.body.classList.add("hijacked");
+  $("#hijackBanner").textContent =
+    "SIGNAL OVERRIDE // The archive is no longer under your control. Continue anyway.";
+}
+
+function checkAnswer(index) {
+  if (!started || index !== progress || progress >= puzzles.length) return;
+
+  const value = normalize($(`#answer${index}`).value);
+  const feedback = $(`#feedback${index}`);
+
+  if (puzzles[index].answers.map(normalize).includes(value)) {
+    feedback.textContent = "";
+    progress++;
+
+    // The fourth question triggers the hijack; it remains active through question ten.
+    if (progress === 4) triggerHijack();
+
+    save();
+    render(progress < puzzles.length ? progress : "final");
+
+    if (progress === puzzles.length) celebrate();
+  } else {
+    feedback.textContent = value
+      ? "No match. Check the fragment and try again."
+      : "Enter an answer first.";
+    feedback.classList.add("bad");
+
+    const section = $(`#q${index}`);
+    section.classList.remove("shake");
+    void section.offsetWidth;
+    section.classList.add("shake");
+  }
+}
+
+document.addEventListener("click", (event) => {
+  const checkIndex = event.target.dataset.check;
+  const hintIndex = event.target.dataset.hint;
+
+  if (checkIndex !== undefined) checkAnswer(Number(checkIndex));
+
+  if (hintIndex !== undefined) {
+    const index = Number(hintIndex);
+    hintCount[index] = (hintCount[index] || 0) + 1;
+    const hint = puzzles[index].hints[Math.min(hintCount[index] - 1, 1)];
+    $(`#hint${index}`).textContent = `HINT ${Math.min(hintCount[index], 2)} // ${hint}`;
+  }
 });
-document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT")check(+e.target.id.slice(1))});
-$("#start").onclick=()=>{started=true;save();render(0)};
-$("#openLetter").onclick=()=>{$("#sealed").classList.add("hidden");$("#openedLetter").classList.remove("hidden")};
-$("#reset").onclick=()=>{try{localStorage.removeItem("twa_started");localStorage.removeItem("twa_progress")}catch(e){}location.reload()};
-function confetti(){
- if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
- const c=$("#fx"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
- const col=["#e0343f","#e3a72f","#f3e9d2","#1b1212"];
- const ps=Array.from({length:120},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.6,w:6+Math.random()*7,h:10+Math.random()*9,r:Math.random()*6,vr:(Math.random()-.5)*.2,vy:2+Math.random()*3,vx:(Math.random()-.5)*2,c:col[Math.random()*4|0]}));
- let n=0;(function f(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.y+=p.vy;p.x+=p.vx+Math.sin(p.y/40);p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()});if(++n<260)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})();
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && event.target.matches(".answer-row input")) {
+    checkAnswer(Number(event.target.id.replace("answer", "")));
+  }
+});
+
+$("#start").addEventListener("click", () => {
+  started = true;
+  save();
+  render(0);
+});
+
+$("#openLetter").addEventListener("click", () => {
+  $("#sealed").classList.add("hidden");
+  $("#openedLetter").classList.remove("hidden");
+});
+
+$("#reset").addEventListener("click", () => {
+  try {
+    localStorage.removeItem("self_archive_started");
+    localStorage.removeItem("self_archive_progress");
+    localStorage.removeItem("self_archive_hijacked");
+  } catch (_) {}
+  location.reload();
+});
+
+function celebrate() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const canvas = $("#fx");
+  const context = canvas.getContext("2d");
+  const scale = window.devicePixelRatio || 1;
+
+  canvas.width = window.innerWidth * scale;
+  canvas.height = window.innerHeight * scale;
+  context.scale(scale, scale);
+
+  const colors = ["#ff3b45", "#d3ff43", "#f0eee7"];
+  const particles = Array.from({ length: 90 }, () => ({
+    x: Math.random() * window.innerWidth,
+    y: -20 - Math.random() * window.innerHeight * .45,
+    size: 4 + Math.random() * 7,
+    speed: 2 + Math.random() * 3,
+    drift: (Math.random() - .5) * 2,
+    spin: Math.random() * 6,
+    color: colors[Math.floor(Math.random() * colors.length)]
+  }));
+
+  let frame = 0;
+
+  function draw() {
+    context.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+    particles.forEach((particle) => {
+      particle.y += particle.speed;
+      particle.x += particle.drift + Math.sin(particle.y / 35);
+      particle.spin += .05;
+
+      context.save();
+      context.translate(particle.x, particle.y);
+      context.rotate(particle.spin);
+      context.fillStyle = particle.color;
+      context.fillRect(-particle.size / 2, -particle.size / 2, particle.size, particle.size * 1.5);
+      context.restore();
+    });
+
+    frame++;
+    if (frame < 220) requestAnimationFrame(draw);
+    else context.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  }
+
+  requestAnimationFrame(draw);
 }
+
+buildQuestions();
 render();
 </script>
 </body>
