@@ -78,6 +78,16 @@ main{width:min(760px,100%);margin:auto;padding:0 22px 80px}
 footer{padding:12px 20px 40px;color:var(--muted);text-align:center;font:11px/1.8 var(--mono)}
 footer button{border:0;background:none;color:inherit;cursor:pointer;font:inherit;text-decoration:underline}
 #fx{position:fixed;inset:0;z-index:30;pointer-events:none}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#lock{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;text-align:center;background:rgba(6,3,15,.95);overflow:hidden;animation:jolt 2.5s infinite}
+#lock::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 1px,transparent 1px 4px)}
+#lockTitle{position:relative;margin:0;font-size:clamp(2.6rem,13vw,5.5rem);line-height:.9;text-transform:uppercase;letter-spacing:-.07em;color:var(--c3);text-shadow:3px 0 var(--c1),-3px 0 var(--c2)}
+#lockTitle::before,#lockTitle::after{content:attr(data-text);position:absolute;inset:0;text-shadow:none;mix-blend-mode:screen}
+#lockTitle::before{color:var(--c1);animation:gl1 1.6s infinite steps(1)}
+#lockTitle::after{color:var(--c2);animation:gl2 1.3s infinite steps(1)}
+#lock p{max-width:30ch;min-height:3.4em;margin:16px 0 6px;color:#cfc9ee;font:14px/1.7 var(--mono)}
+#lockCount{color:var(--c4)}
+#lockBtn{position:absolute;margin:0;transform:translate(-50%,-50%);--accent:var(--c3);z-index:2;transition:left .1s,top .1s}
 #seq{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:30px;text-align:center;background:radial-gradient(circle at 50% 40%,#1c1048,#06030f 70%)}
 #seq .ring{position:absolute;width:min(80vw,520px);aspect-ratio:1;border:2px dashed var(--c2);border-radius:50%;opacity:.35;animation:spin 40s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -113,15 +123,16 @@ body.glitching main,body.glitching .topbar{animation:jolt2 .9s steps(3) 1}
     <h1>Who are<br><span>you?</span></h1>
     <p class="hero-copy">A record of a person, assembled from what remains. Names, memories, impressions. Some of it is yours.</p>
     <p class="hero-note">FIVE FRAGMENTS. ONE INTERRUPTED RECORD.<br>TAKE WHAT YOU NEED. LEAVE THE REST.</p>
-    <div><button class="btn" id="start">Begin recovery</button></div>
+    <div>
+      <button class="btn" id="start">Begin recovery</button>
+      <button class="btn secondary" id="enableAlerts" type="button">Enable system alerts</button>
+      <p class="hero-note" id="alertStatus" aria-live="polite">OPTIONAL // ALLOWS THE ARCHIVE TO SEND ONE FINAL ALERT</p>
+    </div>
   </section>
 
   <div id="questions"></div>
 
   <section class="final hidden" id="final">
-    <div class="eyebrow">End of file</div>
-    <h2>Happy<br>birthday.</h2>
-    <p>The archive has nothing left to say.</p>
     <div class="sealed" id="sealed">
       <p class="small-label">PERSONAL CORRESPONDENCE</p>
       <p class="envelope" aria-hidden="true">✉</p>
@@ -142,7 +153,22 @@ body.glitching main,body.glitching .topbar{animation:jolt2 .9s steps(3) 1}
   <div id="seqLines"></div>
   <button class="btn hidden" id="seqGo">Continue</button>
 </div>
+<canvas id="bg" aria-hidden="true"></canvas>
 <canvas id="fx" aria-hidden="true"></canvas>
+<div id="recovery" class="hidden" role="status" aria-live="polite">
+  <div class="sys-label">SYSTEM RECOVERY // 10 OF 10</div>
+  <h2>ARCHIVE<br>NORMALIZED</h2>
+  <p>ALL FRAGMENTS RECOVERED</p>
+  <p>MEMORY INTEGRITY RESTORED</p>
+  <p>CONNECTION STATUS: UNKNOWN</p>
+  <div class="progress-line" aria-hidden="true"></div>
+</div>
+<div id="lock" class="hidden" role="dialog" aria-live="polite">
+  <h2 id="lockTitle" data-text="SOFT LOCK">SOFT LOCK</h2>
+  <p id="lockMsg"></p>
+  <div class="small-label" id="lockCount">0 / 5</div>
+  <button class="btn" id="lockBtn">Reboot</button>
+</div>
 
 <script>
 const $=s=>document.querySelector(s);
@@ -162,17 +188,18 @@ const puzzles=[
 const seqLines=[
 ["SIGNAL OVERRIDE","big",1],
 ["This doesn’t end here.","big",2],
-["Four fragments was only the surface.","",3],
+["Four fragments were only the surface.","",3],
 ["The archive is no longer under your control.","",4],
 ["Someone kept the rest.","",5],
 ["Ten fragments. Continue anyway.","big",0]
 ];
-let progress=0,started=false,expanded=false;const hintCount={};
+let progress=0,started=false,expanded=false,lockAt=0,lockDone=false,glitchTimer=0;const hintCount={};
 try{started=localStorage.getItem("sa_started")==="1";expanded=localStorage.getItem("sa_expanded")==="1";
-progress=Math.max(0,Math.min(10,Number(localStorage.getItem("sa_progress"))||0));}catch(_){}
+progress=Math.max(0,Math.min(10,Number(localStorage.getItem("sa_progress"))||0));lockAt=Number(localStorage.getItem("sa_lockAt"))||0;lockDone=localStorage.getItem("sa_lockDone")==="1";}catch(_){}
+if(expanded&&!lockAt&&!lockDone&&progress<9)lockAt=Math.min(9,Math.max(progress+1,5)+Math.floor(Math.random()*3));
 const total=()=>expanded?10:5;
 const norm=v=>v.toLowerCase().replace(/[^a-z0-9]/g,"");
-function save(){try{localStorage.setItem("sa_started",started?"1":"0");localStorage.setItem("sa_expanded",expanded?"1":"0");localStorage.setItem("sa_progress",String(progress));}catch(_){}}
+function save(){try{localStorage.setItem("sa_started",started?"1":"0");localStorage.setItem("sa_expanded",expanded?"1":"0");localStorage.setItem("sa_progress",String(progress));localStorage.setItem("sa_lockAt",String(lockAt));localStorage.setItem("sa_lockDone",lockDone?"1":"0");}catch(_){}}
 function build(){
  $("#questions").innerHTML=puzzles.map((p,i)=>`
  <section class="question hidden" id="q${i}" style="--accent:var(${accents[i%6]})">
@@ -217,17 +244,23 @@ function scramble(p,txt){
 function playSequence(){
  const box=$("#seqLines"),go=$("#seqGo");
  box.innerHTML="";go.classList.add("hidden");$("#seq").classList.remove("hidden");
+ clearInterval(glitchTimer);
+ glitchTimer=setInterval(()=>{
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const ps=box.querySelectorAll("p");if(!ps.length)return;
+  for(let k=0;k<2;k++){const p=ps[Math.floor(Math.random()*ps.length)];scramble(p,p.dataset.orig||p.textContent);}
+ },1100);
  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
  seqLines.forEach((l,n)=>{
   setTimeout(()=>{
-   const p=document.createElement("p");p.textContent=l[0];p.dataset.text=l[0];if(l[1])p.className=l[1];
+   const p=document.createElement("p");p.textContent=l[0];p.dataset.text=l[0];p.dataset.orig=l[0];if(l[1])p.className=l[1];
    p.style.color=`var(${accents[n%6]})`;box.appendChild(p);if(!reduce)scramble(p,l[0]);
    if(n===seqLines.length-1)setTimeout(()=>go.classList.remove("hidden"),reduce?0:1200);
   },reduce?0:n*1900);
  });
 }
 $("#seqGo").addEventListener("click",()=>{
- expanded=true;save();$("#seq").classList.add("hidden");render(4);
+ expanded=true;lockAt=5+Math.floor(Math.random()*4);lockDone=false;save();clearInterval(glitchTimer);$("#seq").classList.add("hidden");render(4);
 });
 function check(i){
  if(!started||i!==progress||progress>=total())return;
@@ -235,6 +268,7 @@ function check(i){
  if(puzzles[i].answers.map(norm).includes(v)){
   fb.textContent="";progress++;save();
   if(waiting()){render();document.body.classList.add("glitching");setTimeout(()=>{document.body.classList.remove("glitching");playSequence();},900);return;}
+  if(lockHit()){render();startLock();return;}
   render(progress<10?progress:"final");
   if(progress===10)celebrate();
  }else{
@@ -254,10 +288,26 @@ document.addEventListener("click",e=>{
 document.addEventListener("keydown",e=>{
  if(e.key==="Enter"&&e.target.matches(".answer-row input"))check(Number(e.target.id.replace("answer","")));
 });
+$("#enableAlerts").addEventListener("click",async()=>{
+  const status=$("#alertStatus");
+  if(!("Notification" in window)){
+   status.textContent="BROWSER NOTIFICATIONS ARE NOT SUPPORTED // IN-PAGE ALERT WILL BE USED";
+   return;
+  }
+  try{
+   const permission=await Notification.requestPermission();
+   status.textContent=permission==="granted"
+    ?"SYSTEM ALERTS ENABLED"
+    :permission==="denied"?"SYSTEM ALERTS BLOCKED // IN-PAGE ALERT WILL BE USED"
+    :"PERMISSION NOT SET // IN-PAGE ALERT WILL BE USED";
+  }catch(_){
+   status.textContent="SYSTEM ALERTS UNAVAILABLE // IN-PAGE ALERT WILL BE USED";
+  }
+});
 $("#start").addEventListener("click",()=>{started=true;save();render(0);});
 $("#openLetter").addEventListener("click",()=>{$("#sealed").classList.add("hidden");$("#openedLetter").classList.remove("hidden");});
 $("#reset").addEventListener("click",()=>{
- try{["sa_started","sa_expanded","sa_progress"].forEach(k=>localStorage.removeItem(k));}catch(_){}
+ try{["sa_started","sa_expanded","sa_progress","sa_lockAt","sa_lockDone"].forEach(k=>localStorage.removeItem(k));}catch(_){}
  location.reload();
 });
 function celebrate(){
@@ -273,8 +323,54 @@ function celebrate(){
   if(++f<240)requestAnimationFrame(draw);else cx.clearRect(0,0,innerWidth,innerHeight);
  })();
 }
+(function(){
+ const cv=$("#bg"),cx=cv.getContext("2d"),cols=["#7b34d6","#3f8aa3","#b0509f"];
+ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const shape=[[0,0],[26,-5],[5,12],[32,7],[10,25]];
+ let W,H,P=[];
+ function trace(){cx.beginPath();shape.forEach((q,i)=>i?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1]));}
+ function init(){
+  const s=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*s;cv.height=H*s;cx.setTransform(s,0,0,s,0,0);
+  const n=Math.min(70,Math.round(W*H/9000));
+  P=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()-.5)*1.4,k:.8+Math.random()*.9,c:cols[Math.floor(Math.random()*3)],vx:.12+Math.random()*.22,vy:.08+Math.random()*.18,vr:(Math.random()-.5)*.003}));
+  if(reduce)draw();
+ }
+ function draw(){
+  cx.clearRect(0,0,W,H);
+  for(const p of P){
+   if(!reduce){p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;if(p.x>W+60)p.x=-60;if(p.y>H+60)p.y=-60;}
+   cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.scale(p.k,p.k);
+   cx.lineJoin="miter";cx.lineWidth=5;cx.globalAlpha=.6;
+   cx.save();cx.translate(3,3);cx.strokeStyle="rgba(255,255,255,.28)";trace();cx.stroke();cx.restore();
+   cx.strokeStyle=p.c;trace();cx.stroke();cx.restore();
+  }
+  if(!reduce)requestAnimationFrame(draw);
+ }
+ addEventListener("resize",()=>{init();});
+ init();if(!reduce)requestAnimationFrame(draw);
+})();
+function lockHit(){return !!lockAt&&!lockDone&&progress===lockAt;}
+function startLock(){
+ const L=$("#lock"),b=$("#lockBtn"),c=$("#lockCount"),m=$("#lockMsg"),t=$("#lockTitle");
+ const msgs=["NO RESPONSE.","AGAIN.","IT’S LISTENING.","ALMOST."];
+ const base="The archive has frozen. Press the button 5 times to force a reboot.";
+ let n=0;
+ const move=()=>{b.style.left=(25+Math.random()*50)+"%";b.style.top=(52+Math.random()*30)+"%";};
+ L.classList.remove("hidden");m.textContent=base;c.textContent="0 / 5";move();
+ const timer=setInterval(()=>{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;scramble(t,"SOFT LOCK");if(n===0||Math.random()<.4)scramble(m,m.dataset.orig||base);},1300);
+ m.dataset.orig=base;
+ b.onclick=()=>{
+  n++;c.textContent=n+" / 5";
+  if(n>=5){
+   clearInterval(timer);lockDone=true;save();L.classList.add("hidden");
+   document.body.classList.add("glitching");setTimeout(()=>document.body.classList.remove("glitching"),900);
+   render(progress);return;
+  }
+  m.dataset.orig=msgs[n-1];m.textContent=msgs[n-1];scramble(m,msgs[n-1]);move();
+ };
+}
 build();render();
-if(started&&waiting())playSequence();
+if(started&&waiting())playSequence();else if(started&&lockHit())startLock();
 </script>
 </body>
 </html>
