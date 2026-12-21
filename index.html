@@ -276,7 +276,7 @@ function check(i){
   if(waiting()){render();document.body.classList.add("glitching");setTimeout(()=>{document.body.classList.remove("glitching");playSequence();},900);return;}
   if(lockHit()){render();startLock();return;}
   render(progress<10?progress:"final");
-  if(progress===10)celebrate();
+  if(progress===10){celebrate();finishArchive();}
  }else{
   fb.textContent=v?"No match. Check the fragment and try again.":"Enter an answer first.";
   fb.classList.add("bad");
