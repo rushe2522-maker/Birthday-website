@@ -370,7 +370,15 @@ function startLock(){
  };
 }
 build();render();
-if(started&&waiting())playSequence();else if(started&&lockHit())startLock();
+// If the browser already saved a completed run, replay the final transition on load.
+// This matters when the site is updated after the player has already solved question 10.
+if(started&&progress>=10){
+  finishArchive();
+}else if(started&&waiting()){
+  playSequence();
+}else if(started&&lockHit()){
+  startLock();
+}
 </script>
 </body>
 </html>
