@@ -79,6 +79,12 @@ footer{padding:12px 20px 40px;color:var(--muted);text-align:center;font:11px/1.8
 footer button{border:0;background:none;color:inherit;cursor:pointer;font:inherit;text-decoration:underline}
 #fx{position:fixed;inset:0;z-index:30;pointer-events:none}
 #bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#recovery{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center;background:#050505;color:#e9f5ff}
+#recovery .sys-label{font:500 11px/1.5 var(--mono);letter-spacing:.2em;color:#00e5ff}
+#recovery h2{margin:0;font:700 clamp(2rem,9vw,3.8rem)/1 var(--mono);letter-spacing:-.07em}
+#recovery p{margin:0;color:#9ba8b8;font:12px/1.9 var(--mono);letter-spacing:.08em}
+#recovery .progress-line{width:min(260px,75vw);height:2px;margin-top:18px;background:linear-gradient(90deg,#00e5ff,#6dff5a);animation:recoverline 1.8s ease-out both;transform-origin:left}
+@keyframes recoverline{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 #lock{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;text-align:center;background:rgba(6,3,15,.95);overflow:hidden;animation:jolt 2.5s infinite}
 #lock::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 1px,transparent 1px 4px)}
 #lockTitle{position:relative;margin:0;font-size:clamp(2.6rem,13vw,5.5rem);line-height:.9;text-transform:uppercase;letter-spacing:-.07em;color:var(--c3);text-shadow:3px 0 var(--c1),-3px 0 var(--c2)}
@@ -304,12 +310,66 @@ $("#enableAlerts").addEventListener("click",async()=>{
    status.textContent="SYSTEM ALERTS UNAVAILABLE // IN-PAGE ALERT WILL BE USED";
   }
 });
-$("#start").addEventListener("click",()=>{started=true;save();render(0);});
+$("#start").addEventListener("click",()=>{
+ started=true;save();render(0);
+ if("Notification" in window && Notification.permission==="default"){
+  Notification.requestPermission().then(permission=>{
+   const status=$("#alertStatus");
+   if(status)status.textContent=permission==="granted"?"SYSTEM ALERTS ENABLED":"SYSTEM ALERTS NOT ENABLED // IN-PAGE ALERT WILL BE USED";
+  }).catch(()=>{});
+ }
+});
 $("#openLetter").addEventListener("click",()=>{$("#sealed").classList.add("hidden");$("#openedLetter").classList.remove("hidden");});
 $("#reset").addEventListener("click",()=>{
  try{["sa_started","sa_expanded","sa_progress","sa_lockAt","sa_lockDone"].forEach(k=>localStorage.removeItem(k));}catch(_){}
  location.reload();
 });
+let endingStarted=false;
+function finishArchive(){
+ if(endingStarted)return;
+ endingStarted=true;
+ const black=document.createElement("div");
+ black.id="endingBlackout";
+ black.style.cssText="position:fixed;inset:0;z-index:59;background:#000;opacity:1";
+ document.body.appendChild(black);
+ document.body.style.overflow="hidden";
+
+ setTimeout(()=>{
+  black.remove();
+  const recovery=$("#recovery");
+  recovery.classList.remove("hidden");
+
+  setTimeout(()=>{
+   let notified=false;
+   try{
+    if("Notification" in window && Notification.permission==="granted"){
+     new Notification("SELF / ARCHIVE",{
+      body:"Someone is waiting upstairs.",
+      tag:"self-archive-final",
+      renotify:false
+     });
+     notified=true;
+    }
+   }catch(_){}
+
+   if(!notified){
+    const toast=document.createElement("div");
+    toast.setAttribute("role","status");
+    toast.style.cssText="position:fixed;z-index:80;top:18px;left:50%;transform:translateX(-50%);width:min(360px,calc(100vw - 32px));padding:16px 18px;border:1px solid #555;background:#242424;color:#fff;border-radius:14px;box-shadow:0 12px 40px #0009;font:14px/1.5 var(--sans)";
+    toast.innerHTML="<strong style='display:block;font:500 10px var(--mono);letter-spacing:.12em;margin-bottom:6px'>SELF / ARCHIVE</strong>Someone is waiting upstairs.";
+    document.body.appendChild(toast);
+    setTimeout(()=>toast.remove(),5000);
+   }
+
+   setTimeout(()=>{
+    recovery.classList.add("hidden");
+    document.body.style.overflow="";
+    render("final");
+    $("#final").classList.remove("hidden");
+   },1600);
+  },1800);
+ },1200);
+}
 function celebrate(){
  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
  const cv=$("#fx"),cx=cv.getContext("2d"),sc=devicePixelRatio||1;
